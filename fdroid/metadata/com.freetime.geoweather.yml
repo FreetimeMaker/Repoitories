@@ -1,8 +1,8 @@
 AntiFeatures:
-  TetheredNet:
-    en-US: Rely on open-meteo.com
+    TetheredNet:
+        en-US: Rely on open-meteo.com
 Categories:
-  - Weather
+    - Weather
 License: Apache-2.0
 AuthorName: Freetime Maker
 AuthorEmail: FreetimeMaker@proton.me
@@ -23,30 +23,37 @@ Repo: https://github.com/FreetimeMaker/GeoWeather.git
 Binaries: https://github.com/FreetimeMaker/GeoWeather/releases/download/v%v/GeoWeather-v%v.apk
 
 Builds:
-  - versionName: 4.7.2
-    versionCode: 91
-    commit: 5ebde277bf925c04c331de61136488170ff4d9af
-    subdir: app
-    gradle:
-      - yes
+    - versionName: 4.7.2
+      versionCode: 91
+      commit: 5ebde277bf925c04c331de61136488170ff4d9af
+      subdir: app
+      gradle:
+          - yes
 
-  - versionName: 4.7.3
-    versionCode: 92
-    commit: 9d5877dde1d6c7de890b0cab9eba7dbec352fb31
-    subdir: app
-    gradle:
-      - yes
+    - versionName: 4.7.3
+      versionCode: 92
+      commit: 9d5877dde1d6c7de890b0cab9eba7dbec352fb31
+      subdir: app
+      gradle:
+          - yes
 
-  - versionName: 4.7.6
-    versionCode: 95
-    commit: dff41781a6a8d931eba003983cf6d436551093cd
-    subdir: app
-    gradle:
-      - yes
+    - versionName: 4.7.6
+      versionCode: 95
+      commit: dff41781a6a8d931eba003983cf6d436551093cd
+      subdir: app
+      gradle:
+          - yes
+
+    - versionName: 4.7.7
+      versionCode: 96
+      commit: 34ddc56ad067097369b3c3c5e9a7ac286514f4b7
+      subdir: app
+      gradle:
+          - yes
 
 AllowedAPKSigningKeys: e7370a3e2d3e5baa7124bea7fff3e2955e80c68f5c07ef0c8b9137e76e86e283
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 4.7.6
-CurrentVersionCode: 95
+CurrentVersion: 4.7.7
+CurrentVersionCode: 96

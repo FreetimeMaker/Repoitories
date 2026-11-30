@@ -9,7 +9,7 @@ This repository hosts an [F-Droid](https://f-droid.org/) repo for my apps. This 
 | Icon                                                                                                                                                            | Name                                                                              | Description                                                                  | Version    |
 | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------- |
 | <a href="https://github.com/FreetimeMaker/Dualist"><img src="repo/icons/Dualist.png" alt="Dualist icon" width="36px" height="36px"></a>                         | [**Dualist**](https://github.com/FreetimeMaker/Dualist)                           | Modern, adaptive, and offline-first To-Do List app.                          | 1.1.8 (10) |
-| <a href="https://github.com/FreetimeMaker/GeoWeather"><img src="repo/icons/GeoWeather.png" alt="GeoWeather icon" width="36px" height="36px"></a>                | [**GeoWeather**](https://github.com/FreetimeMaker/GeoWeather)                     | Modern weather app with 16-day forecast for multiple cities                  | 4.7.6 (95) |
+| <a href="https://github.com/FreetimeMaker/GeoWeather"><img src="repo/icons/GeoWeather.png" alt="GeoWeather icon" width="36px" height="36px"></a>                | [**GeoWeather**](https://github.com/FreetimeMaker/GeoWeather)                     | Modern weather app with 16-day forecast for multiple cities                  | 4.7.7 (96) |
 | <a href="https://github.com/FreetimeMaker/Luma-Store-Android"><img src="repo/icons/Luma-Store.png" alt="Luma Store Icon" width="36px" height="36px"></a>        | [**Luma Store**](https://github.com/FreetimeMaker/Luma-Store-Android)             | Discover, install and update apps from Luma Store and optional repositories. | 4.4.2 (32) |
 | <a href="https://github.com/FreetimeMaker/SuperSMP-Companion-App"><img src="repo/icons/SSMPC.png" alt="SuperSMP Companion icon" width="36px" height="36px"></a> | [**SuperSMP Companion**](https://github.com/FreetimeMaker/SuperSMP-Companion-App) | Vote, shop & explore SuperSMP anywhere! Companion app for server features    | 2.0.1 (23) |
 
@@ -46,11 +46,11 @@ build infrastructure.
 1. At first, you should [install the F-Droid app](https://f-droid.org/), it's an alternative app store for Android.
 2. Now you can copy the following [link](https://repo.free-time.me/fdroid/repo), then add this repository to your F-Droid client:
 
-   ```
-   https://repo.free-time.me/fdroid/repo
-   ```
+    ```
+    https://repo.free-time.me/fdroid/repo
+    ```
 
-   Alternatively, you can also scan this QR code:
+    Alternatively, you can also scan this QR code:
 
     <p align="center">
       <img src="repo/index.png?raw=true" alt="F-Droid repo QR code"/>
