@@ -105,16 +105,13 @@ sudo install -m 0644 freetime-repository.gpg /etc/apt/keyrings/freetime-reposito
                 </details>
                 <details class="setup-step">
                     <summary>3. Add the repository</summary>
-                    <pre><code>
-                        sudo nano /etc/apt/sources.list.d/freetime-repository.list
-                    </code></pre>
+                    <pre><code>sudo nano /etc/apt/sources.list.d/freetime-repository.list</code></pre>
                     <p>Paste this:</p>
                     <pre><code>deb [arch=amd64 signed-by=/etc/apt/keyrings/freetime-repository.gpg] https://repo.free-time.me/apt/ stable main</code></pre>
                 </details>
                 <details class="setup-step">
                     <summary>4. Update the repository</summary>
-                    <pre><code>sudo apt update
-                    </code></pre>
+                    <pre><code>sudo apt update</code></pre>
                 </details>
             </section>
             <section class="package" id="yum">
