@@ -29,3 +29,4 @@ repo/*.apk.idsig
 __pycache__/
 /private.gpg
 /freetime-archive-keyring.gpg
+node_modules/
