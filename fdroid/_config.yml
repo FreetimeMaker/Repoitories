@@ -10,20 +10,20 @@ description: Official F-Droid repository from Freetime Maker
 # public website. The signing secrets are additionally removed in the CI workflow
 # before Jekyll runs, but excluding them here adds a safety net for local builds.
 exclude:
-  - .github
-  - .git
-  - build
-  - logs
-  - public
-  - metadata
-  - config.yml
-  - repo/status
-  - repo/*.log.gz
-  - Gemfile
-  - Gemfile.lock
-  - node_modules
-  - keystore.p12
-  - GeoWeather-KeyStore.jks
-  - Dualist-KeyStore.jks
-  - SuperSMP-Companion-KeyStore.jks
-  - SolWidth-KeyStore.jks
+    - .github
+    - .git
+    - build
+    - logs
+    - public
+    - metadata
+    - config.yml
+    - repo/status
+    - repo/*.log.gz
+    - Gemfile
+    - Gemfile.lock
+    - node_modules
+    - keystore.p12
+    - GeoWeather-KeyStore.jks
+    - Dualist-KeyStore.jks
+    - SuperSMP-Companion-KeyStore.jks
+    - SolWidth-KeyStore.jks

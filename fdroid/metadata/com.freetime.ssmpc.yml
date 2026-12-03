@@ -1,9 +1,9 @@
 AntiFeatures:
-  NonFreeNet:
-    en-US: Depends on supersmp.fun server
+    NonFreeNet:
+        en-US: Depends on supersmp.fun server
 Categories:
-  - Game Helper
-  - Internet
+    - Game Helper
+    - Internet
 License: Apache-2.0
 AuthorName: Freetime Maker
 AuthorEmail: FreetimeMaker@proton.me
@@ -24,12 +24,12 @@ Repo: https://github.com/FreetimeMaker/SuperSMP-Companion-App.git
 Binaries: https://github.com/FreetimeMaker/SuperSMP-Companion-App/releases/download/v%v/SSMPC-v%v.apk
 
 Builds:
-  - versionName: 2.0.1
-    versionCode: 23
-    commit: 5e8b6b76f2f0db0163301334ec8c3bf15bfcce08
-    subdir: app
-    gradle:
-      - yes
+    - versionName: 2.0.1
+      versionCode: 23
+      commit: 5e8b6b76f2f0db0163301334ec8c3bf15bfcce08
+      subdir: app
+      gradle:
+          - yes
 
 AllowedAPKSigningKeys: fb4a9817258a428662be72a7736b2665f4878c913102055cf9e76ee9f45f62a7
 

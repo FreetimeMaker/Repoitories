@@ -175,27 +175,27 @@ gpgkey=https://repo.free-time.me/yum/x86_64/public.asc</code></pre>
         </main>
         <footer><p>&copy; 2026 Freetime Maker</p></footer>
         <script>
-            const appCount = document.getElementById("fdroid-app-count");
-            fetch("fdroid/repo/index-v2.json")
+            const appCount = document.getElementById('fdroid-app-count')
+            fetch('fdroid/repo/index-v2.json')
                 .then((response) => {
                     if (!response.ok)
-                        throw new Error("F-Droid index unavailable");
-                    return response.json();
+                        throw new Error('F-Droid index unavailable')
+                    return response.json()
                 })
                 .then(({ packages }) => {
                     if (
                         !packages ||
-                        typeof packages !== "object" ||
+                        typeof packages !== 'object' ||
                         Array.isArray(packages)
                     ) {
-                        throw new Error("Invalid F-Droid package index");
+                        throw new Error('Invalid F-Droid package index')
                     }
-                    const count = Object.keys(packages).length;
-                    appCount.textContent = `${count} ${count === 1 ? "app" : "apps"} available`;
+                    const count = Object.keys(packages).length
+                    appCount.textContent = `${count} ${count === 1 ? 'app' : 'apps'} available`
                 })
                 .catch(() => {
-                    appCount.textContent = "App count unavailable.";
-                });
+                    appCount.textContent = 'App count unavailable.'
+                })
         </script>
     </body>
 </html>

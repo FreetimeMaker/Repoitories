@@ -1,146 +1,156 @@
 name: Update Maven repository
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/maven-update.yml"
-      - "packaging/maven/**"
-  schedule:
-    - cron: "52 * * * *"
-  workflow_dispatch:
+    push:
+        branches: [main]
+        paths:
+            - .github/workflows/maven-update.yml
+            - packaging/maven/**
+    schedule:
+        - cron: 52 * * * *
+    workflow_dispatch:
 
 permissions:
-  contents: read
+    contents: read
 
 concurrency:
-  group: maven-update-main
-  cancel-in-progress: false
+    group: maven-update-main
+    cancel-in-progress: false
 
 jobs:
-  # Only this read-only job checks out and executes upstream code.
-  build:
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    outputs:
-      tag: ${{ steps.release.outputs.tag }}
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: main
-          persist-credentials: false
+    # Only this read-only job checks out and executes upstream code.
+    build:
+        if: github.ref == 'refs/heads/main'
+        runs-on: ubuntu-latest
+        timeout-minutes: 45
+        outputs:
+            tag: ${{ steps.release.outputs.tag }}
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  ref: main
+                  persist-credentials: false
 
-      - name: Select latest stable Freetime-Core tag
-        id: release
-        shell: bash
-        run: |
-          set -euo pipefail
-          git ls-remote --tags https://github.com/FreetimeMaker/Freetime-Core.git \
-            | python3 packaging/maven/freetime.py select >> "$GITHUB_OUTPUT"
+            - name: Select latest stable Freetime-Core tag
+              id: release
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  git ls-remote --tags https://github.com/FreetimeMaker/Freetime-Core.git \
+                    | python3 packaging/maven/freetime.py select >> "$GITHUB_OUTPUT"
 
-      - uses: actions/checkout@v7
-        if: steps.release.outputs.tag != ''
-        with:
-          repository: FreetimeMaker/Freetime-Core
-          ref: ${{ steps.release.outputs.commit }}
-          path: freetime-core
-          persist-credentials: false
+            - uses: actions/checkout@v7
+              if: steps.release.outputs.tag != ''
+              with:
+                  repository: FreetimeMaker/Freetime-Core
+                  ref: ${{ steps.release.outputs.commit }}
+                  path: freetime-core
+                  persist-credentials: false
 
-      # Match upstream .github/workflows/build.yml at v4.0.0.
-      - uses: actions/setup-java@v6
-        if: steps.release.outputs.tag != ''
-        with:
-          distribution: temurin
-          java-version: "25"
+            # Match upstream .github/workflows/build.yml at v4.0.0.
+            - uses: actions/setup-java@v6
+              if: steps.release.outputs.tag != ''
+              with:
+                  distribution: temurin
+                  java-version: '25'
 
-      - name: Install Android compile SDK from the tagged catalog
-        if: steps.release.outputs.tag != ''
-        working-directory: freetime-core
-        shell: bash
-        run: |
-          set -euo pipefail
-          sdk=$(python3 -c 'import tomllib; print(tomllib.load(open("gradle/libs.versions.toml", "rb"))["versions"]["compileSdk"])')
-          [[ "$sdk" =~ ^[0-9]+$ ]] || { echo 'Invalid compileSdk'; exit 1; }
-          # API 37 and later use a major.minor platform package name.
-          platform="android-$sdk"
-          if (( sdk >= 37 )); then
-            platform+=.0
-          fi
-          sdk_root="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
-          sdkmanager="$sdk_root/cmdline-tools/latest/bin/sdkmanager"
-          if [[ ! -x "$sdkmanager" ]]; then
-            sdkmanager=$(find "$sdk_root/cmdline-tools" -type f -path '*/bin/sdkmanager' | sort -V | tail -n1)
-          fi
-          if [[ ! -x "$sdkmanager" ]]; then
-            echo '::error::Android SDK command-line tools are missing.'
-            exit 1
-          fi
-          "$sdkmanager" --sdk_root="$sdk_root" --channel=3 "platforms;$platform"
-          test -f "$sdk_root/platforms/$platform/android.jar"
+            - name: Install Android compile SDK from the tagged catalog
+              if: steps.release.outputs.tag != ''
+              working-directory: freetime-core
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  platform=$(python3 - <<'PY'
+                  import re
+                  import tomllib
 
-      - name: Stage Kotlin Multiplatform publications
-        if: steps.release.outputs.tag != ''
-        working-directory: freetime-core
-        shell: bash
-        env:
-          TAG: ${{ steps.release.outputs.tag }}
-        run: |
-          set -euo pipefail
-          bash ./gradlew --no-daemon stagePublications -PreleaseVersion="${TAG#v}"
+                  with open('gradle/libs.versions.toml', 'rb') as catalog:
+                      versions = tomllib.load(catalog)['versions']
+                  major = str(versions.get('compileSdk', ''))
+                  minor = str(versions.get('compileSdkMinor', '0'))
+                  if not re.fullmatch(r'[1-9][0-9]*', major):
+                      raise SystemExit('Invalid compileSdk in tagged version catalog')
+                  if not re.fullmatch(r'0|[1-9][0-9]*', minor):
+                      raise SystemExit('Invalid compileSdkMinor in tagged version catalog')
+                  # API 37+ uses major.minor even when the minor version is zero.
+                  suffix = f'.{minor}' if int(major) >= 37 or minor != '0' else ''
+                  print(f'android-{major}{suffix}')
+                  PY
+                  )
+                  sdk_root="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+                  sdkmanager="$sdk_root/cmdline-tools/latest/bin/sdkmanager"
+                  if [[ ! -x "$sdkmanager" ]]; then
+                    sdkmanager=$(find "$sdk_root/cmdline-tools" -type f -path '*/bin/sdkmanager' | sort -V | tail -n1)
+                  fi
+                  if [[ ! -x "$sdkmanager" ]]; then
+                    echo '::error::Android SDK command-line tools are missing.'
+                    exit 1
+                  fi
+                  "$sdkmanager" --sdk_root="$sdk_root" --channel=3 "platforms;$platform"
+                  test -f "$sdk_root/platforms/$platform/android.jar"
 
-      - uses: actions/upload-artifact@v7
-        if: steps.release.outputs.tag != ''
-        with:
-          name: freetime-core-maven
-          path: freetime-core/build/public-maven/
-          if-no-files-found: error
+            - name: Stage Kotlin Multiplatform publications
+              if: steps.release.outputs.tag != ''
+              working-directory: freetime-core
+              shell: bash
+              env:
+                  TAG: ${{ steps.release.outputs.tag }}
+              run: |
+                  set -euo pipefail
+                  bash ./gradlew --no-daemon stagePublications -PreleaseVersion="${TAG#v}"
 
-  publish:
-    needs: build
-    # Keep manifest sync running even if upstream discovery or compilation fails.
-    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
-    permissions:
-      contents: write
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: main
+            - uses: actions/upload-artifact@v7
+              if: steps.release.outputs.tag != ''
+              with:
+                  name: freetime-core-maven
+                  path: freetime-core/build/public-maven/
+                  if-no-files-found: error
 
-      - name: Sync Maven files
-        run: python3 packaging/maven/sync.py
+    publish:
+        needs: build
+        # Keep manifest sync running even if upstream discovery or compilation fails.
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+        permissions:
+            contents: write
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  ref: main
 
-      - uses: actions/download-artifact@v8
-        if: needs.build.result == 'success' && needs.build.outputs.tag != ''
-        with:
-          name: freetime-core-maven
-          path: ${{ runner.temp }}/freetime-core-maven
+            - name: Sync Maven files
+              run: python3 packaging/maven/sync.py
 
-      - name: Import staged Maven files
-        if: needs.build.result == 'success' && needs.build.outputs.tag != ''
-        shell: bash
-        env:
-          TAG: ${{ needs.build.outputs.tag }}
-        run: python3 packaging/maven/freetime.py publish "$TAG" "$RUNNER_TEMP/freetime-core-maven"
+            - uses: actions/download-artifact@v8
+              if: needs.build.result == 'success' && needs.build.outputs.tag != ''
+              with:
+                  name: freetime-core-maven
+                  path: ${{ runner.temp }}/freetime-core-maven
 
-      - name: Commit and push Maven updates
-        shell: bash
-        run: |
-          set -euo pipefail
-          paths=()
-          [[ ! -d maven ]] || paths+=(maven/)
-          state=packaging/maven/freetime-core.tag
-          [[ ! -f "$state" ]] || paths+=("$state")
-          if (( ${#paths[@]} == 0 )); then
-            exit 0
-          fi
-          git add -- "${paths[@]}"
-          if git diff --cached --quiet; then
-            exit 0
-          fi
-          git -c user.name='github-actions[bot]' \
-              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-              commit -m 'Update Maven repository' -- "${paths[@]}"
-          bash packaging/push-main.sh
+            - name: Import staged Maven files
+              if: needs.build.result == 'success' && needs.build.outputs.tag != ''
+              shell: bash
+              env:
+                  TAG: ${{ needs.build.outputs.tag }}
+              run: python3 packaging/maven/freetime.py publish "$TAG" "$RUNNER_TEMP/freetime-core-maven"
+
+            - name: Commit and push Maven updates
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  paths=()
+                  [[ ! -d maven ]] || paths+=(maven/)
+                  state=packaging/maven/freetime-core.tag
+                  [[ ! -f "$state" ]] || paths+=("$state")
+                  if (( ${#paths[@]} == 0 )); then
+                    exit 0
+                  fi
+                  git add -- "${paths[@]}"
+                  if git diff --cached --quiet; then
+                    exit 0
+                  fi
+                  git -c user.name='github-actions[bot]' \
+                      -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+                      commit -m 'Update Maven repository' -- "${paths[@]}"
+                  bash packaging/push-main.sh

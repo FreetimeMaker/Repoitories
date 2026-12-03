@@ -54,7 +54,7 @@ body {
 }
 
 .hero::after {
-    content: "";
+    content: '';
     position: absolute;
     z-index: -1;
     inset: auto -6rem -12rem auto;

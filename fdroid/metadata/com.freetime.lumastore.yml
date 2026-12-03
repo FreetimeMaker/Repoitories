@@ -1,10 +1,8 @@
 AntiFeatures:
-  NonFreeNet:
-    en-US: Offers Google sign-in for users and GitHub or GitLab sign-in for
-      developer features. Browsing and installing apps do not require an
-      account.
+    NonFreeNet:
+        en-US: Offers Google sign-in for users and GitHub or GitLab sign-in for developer features. Browsing and installing apps do not require an account.
 Categories:
-  - App Store & Updater
+    - App Store & Updater
 License: GPL-3.0-only
 AuthorName: Freetime Maker
 AuthorEmail: FreetimeMaker@proton.me
@@ -26,19 +24,19 @@ Repo: https://github.com/FreetimeMaker/Luma-Store-Android.git
 Binaries: https://github.com/FreetimeMaker/Luma-Store-Android/releases/download/v%v/Luma-Store-v%v.apk
 
 Builds:
-  - versionName: 4.4.1
-    versionCode: 31
-    commit: 7a99f332cf3628d71b71440d2395c924c9761e95
-    subdir: app
-    gradle:
-      - yes
+    - versionName: 4.4.1
+      versionCode: 31
+      commit: 7a99f332cf3628d71b71440d2395c924c9761e95
+      subdir: app
+      gradle:
+          - yes
 
-  - versionName: 4.4.2
-    versionCode: 32
-    commit: b5c2d78c46d86022cc0053276c8ed4b052e0cc95
-    subdir: app
-    gradle:
-      - yes
+    - versionName: 4.4.2
+      versionCode: 32
+      commit: b5c2d78c46d86022cc0053276c8ed4b052e0cc95
+      subdir: app
+      gradle:
+          - yes
 
 AllowedAPKSigningKeys: b2d882225565f0a6e5dde62de1e3a0869177c08b713f8bccdae57d8ad29f1ef2
 

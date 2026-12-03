@@ -4,7 +4,7 @@ apksigner: /usr/bin/apksigner
 gradle: /opt/gradlew-fdroid/gradlew-fdroid
 
 ndk_paths:
-  r28c: /usr/lib/android-sdk/ndk/28.0.13004108
+    r28c: /usr/lib/android-sdk/ndk/28.0.13004108
 
 repo_icon: icon.png
 repo_name: Freetime Repository

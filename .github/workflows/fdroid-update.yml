@@ -1,671 +1,671 @@
 name: Update F-Droid repository
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "fdroid/**"
-      - ".github/workflows/fdroid-update.yml"
-  schedule:
-    - cron: "7 * * * *"
-  workflow_dispatch:
+    push:
+        branches:
+            - main
+        paths:
+            - fdroid/**
+            - .github/workflows/fdroid-update.yml
+    schedule:
+        - cron: 7 * * * *
+    workflow_dispatch:
 
 permissions:
-  contents: write
+    contents: write
 
 concurrency:
-  group: fdroid-auto-update
-  cancel-in-progress: true
+    group: fdroid-auto-update
+    cancel-in-progress: true
 
 defaults:
-  run:
-    working-directory: fdroid
+    run:
+        working-directory: fdroid
 
 jobs:
-  collect-apps:
-    name: Collect existing apps
-    if: github.ref == 'refs/heads/main' && github.event_name != 'push'
-    runs-on: ubuntu-latest
+    collect-apps:
+        name: Collect existing apps
+        if: github.ref == 'refs/heads/main' && github.event_name != 'push'
+        runs-on: ubuntu-latest
 
-    outputs:
-      apps: ${{ steps.apps.outputs.apps }}
-      has_apps: ${{ steps.apps.outputs.has_apps }}
+        outputs:
+            apps: ${{ steps.apps.outputs.apps }}
+            has_apps: ${{ steps.apps.outputs.has_apps }}
 
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-        with:
-          ref: main
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v7
+              with:
+                  ref: main
 
-      - name: Collect existing apps
-        id: apps
-        shell: bash
-        run: |
-          set -euo pipefail
-          mapfile -t METADATA_FILES < <(find metadata -maxdepth 1 -type f -name '*.yml' -printf '%f\n' | sort)
-          if [ "${#METADATA_FILES[@]}" -eq 0 ]; then
-            echo 'apps=[]' >> "$GITHUB_OUTPUT"
-            echo 'has_apps=false' >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          APP_IDS=()
-          for FILE in "${METADATA_FILES[@]}"; do
-            APP_IDS+=("${FILE%.yml}")
-          done
-          APPS_JSON="$(printf '%s\n' "${APP_IDS[@]}" | jq -Rsc 'split("\n") | map(select(length > 0))')"
-          echo "apps=$APPS_JSON" >> "$GITHUB_OUTPUT"
-          echo 'has_apps=true' >> "$GITHUB_OUTPUT"
+            - name: Collect existing apps
+              id: apps
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  mapfile -t METADATA_FILES < <(find metadata -maxdepth 1 -type f -name '*.yml' -printf '%f\n' | sort)
+                  if [ "${#METADATA_FILES[@]}" -eq 0 ]; then
+                    echo 'apps=[]' >> "$GITHUB_OUTPUT"
+                    echo 'has_apps=false' >> "$GITHUB_OUTPUT"
+                    exit 0
+                  fi
+                  APP_IDS=()
+                  for FILE in "${METADATA_FILES[@]}"; do
+                    APP_IDS+=("${FILE%.yml}")
+                  done
+                  APPS_JSON="$(printf '%s\n' "${APP_IDS[@]}" | jq -Rsc 'split("\n") | map(select(length > 0))')"
+                  echo "apps=$APPS_JSON" >> "$GITHUB_OUTPUT"
+                  echo 'has_apps=true' >> "$GITHUB_OUTPUT"
 
-  update-app:
-    name: Check ${{ matrix.app }}
-    needs: collect-apps
-    if: github.ref == 'refs/heads/main' && github.event_name != 'push' && needs.collect-apps.outputs.has_apps == 'true'
-    runs-on: ubuntu-latest
+    update-app:
+        name: Check ${{ matrix.app }}
+        needs: collect-apps
+        if: github.ref == 'refs/heads/main' && github.event_name != 'push' && needs.collect-apps.outputs.has_apps == 'true'
+        runs-on: ubuntu-latest
 
-    strategy:
-      fail-fast: false
-      matrix:
-        app: ${{ fromJSON(needs.collect-apps.outputs.apps) }}
+        strategy:
+            fail-fast: false
+            matrix:
+                app: ${{ fromJSON(needs.collect-apps.outputs.apps) }}
 
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-        with:
-          ref: main
-          fetch-depth: 0
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v7
+              with:
+                  ref: main
+                  fetch-depth: 0
 
-      - name: Set up Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: "3.15"
-          cache: pip
-          cache-dependency-path: .github/workflows/fdroid-update.yml
+            - name: Set up Python
+              uses: actions/setup-python@v7
+              with:
+                  python-version: '3.15'
+                  cache: pip
+                  cache-dependency-path: .github/workflows/fdroid-update.yml
 
-      - name: Install F-Droid server tools
-        shell: bash
-        run: |
-          set -euo pipefail
-          python -m pip install --upgrade pip
-          # 2.4.5 assigns None to SOURCE_DATE_EPOCH before a fresh source checkout.
-          python -m pip install "fdroidserver @ git+https://github.com/f-droid/fdroidserver.git@fc2c86473e66a44fc641f403c338a8b2cccfad88"
+            - name: Install F-Droid server tools
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  python -m pip install --upgrade pip
+                  # 2.4.5 assigns None to SOURCE_DATE_EPOCH before a fresh source checkout.
+                  python -m pip install "fdroidserver @ git+https://github.com/f-droid/fdroidserver.git@fc2c86473e66a44fc641f403c338a8b2cccfad88"
 
-      - name: Save metadata file list
-        shell: bash
-        run: |
-          set -euo pipefail
-          find metadata -maxdepth 1 -type f -name '*.yml' -printf '%f\n' | sort > /tmp/metadata-before.txt
+            - name: Save metadata file list
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  find metadata -maxdepth 1 -type f -name '*.yml' -printf '%f\n' | sort > /tmp/metadata-before.txt
 
-      - name: Check app for update
-        shell: bash
-        env:
-          APP_ID: ${{ matrix.app }}
-        run: |
-          set -euo pipefail
-          fdroid checkupdates --auto --autoonly --allow-dirty "$APP_ID"
-          if python3 ./check-metadata-update.py "$APP_ID" "metadata/$APP_ID.yml"; then
-            :
-          else
-            status=$?
-            if [[ "$status" != 3 ]]; then exit "$status"; fi
-            git restore -- "metadata/$APP_ID.yml"
-          fi
+            - name: Check app for update
+              shell: bash
+              env:
+                  APP_ID: ${{ matrix.app }}
+              run: |
+                  set -euo pipefail
+                  fdroid checkupdates --auto --autoonly --allow-dirty "$APP_ID"
+                  if python3 ./check-metadata-update.py "$APP_ID" "metadata/$APP_ID.yml"; then
+                    :
+                  else
+                    status=$?
+                    if [[ "$status" != 3 ]]; then exit "$status"; fi
+                    git restore -- "metadata/$APP_ID.yml"
+                  fi
 
-      - name: Ensure no apps were added or removed
-        shell: bash
-        run: |
-          set -euo pipefail
-          find metadata -maxdepth 1 -type f -name '*.yml' -printf '%f\n' | sort > /tmp/metadata-after.txt
-          if ! diff -u /tmp/metadata-before.txt /tmp/metadata-after.txt; then
-            echo "::error::Adding/removing app metadata is not allowed."
-            exit 1
-          fi
+            - name: Ensure no apps were added or removed
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  find metadata -maxdepth 1 -type f -name '*.yml' -printf '%f\n' | sort > /tmp/metadata-after.txt
+                  if ! diff -u /tmp/metadata-before.txt /tmp/metadata-after.txt; then
+                    echo "::error::Adding/removing app metadata is not allowed."
+                    exit 1
+                  fi
 
-      - name: Detect update
-        id: update
-        shell: bash
-        env:
-          APP_ID: ${{ matrix.app }}
-        run: |
-          set -euo pipefail
-          if git diff --quiet -- "metadata/$APP_ID.yml"; then
-            echo 'changed=false' >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          VERSION="$(sed -n 's/^CurrentVersion:[[:space:]]*//p' "metadata/$APP_ID.yml" | tail -n1)"
-          VERSION_CODE="$(sed -n 's/^CurrentVersionCode:[[:space:]]*//p' "metadata/$APP_ID.yml" | tail -n1)"
-          SOURCE_CODE="$(sed -n 's/^SourceCode:[[:space:]]*//p' "metadata/$APP_ID.yml" | tail -n1 | sed 's#/$##')"
-          echo 'changed=true' >> "$GITHUB_OUTPUT"
-          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          echo "version_code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
-          echo "source_code=$SOURCE_CODE" >> "$GITHUB_OUTPUT"
-          echo "Update found: $APP_ID -> $VERSION ($VERSION_CODE)"
+            - name: Detect update
+              id: update
+              shell: bash
+              env:
+                  APP_ID: ${{ matrix.app }}
+              run: |
+                  set -euo pipefail
+                  if git diff --quiet -- "metadata/$APP_ID.yml"; then
+                    echo 'changed=false' >> "$GITHUB_OUTPUT"
+                    exit 0
+                  fi
+                  VERSION="$(sed -n 's/^CurrentVersion:[[:space:]]*//p' "metadata/$APP_ID.yml" | tail -n1)"
+                  VERSION_CODE="$(sed -n 's/^CurrentVersionCode:[[:space:]]*//p' "metadata/$APP_ID.yml" | tail -n1)"
+                  SOURCE_CODE="$(sed -n 's/^SourceCode:[[:space:]]*//p' "metadata/$APP_ID.yml" | tail -n1 | sed 's#/$##')"
+                  echo 'changed=true' >> "$GITHUB_OUTPUT"
+                  echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+                  echo "version_code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
+                  echo "source_code=$SOURCE_CODE" >> "$GITHUB_OUTPUT"
+                  echo "Update found: $APP_ID -> $VERSION ($VERSION_CODE)"
 
-      - name: Save update result
-        shell: bash
-        env:
-          APP_ID: ${{ matrix.app }}
-          CHANGED: ${{ steps.update.outputs.changed }}
-          VERSION: ${{ steps.update.outputs.version }}
-          VERSION_CODE: ${{ steps.update.outputs.version_code }}
-          SOURCE_CODE: ${{ steps.update.outputs.source_code }}
-        run: |
-          set -euo pipefail
-          mkdir -p update-result/metadata
-          jq -n \
-            --arg app_id "$APP_ID" \
-            --arg changed "$CHANGED" \
-            --arg version "$VERSION" \
-            --arg version_code "$VERSION_CODE" \
-            --arg source_code "$SOURCE_CODE" \
-            '{app_id:$app_id,changed:($changed == "true"),version:$version,version_code:$version_code,source_code:$source_code}' \
-            > update-result/result.json
-          if [ "$CHANGED" = 'true' ]; then
-            cp "metadata/$APP_ID.yml" "update-result/metadata/$APP_ID.yml"
-          fi
+            - name: Save update result
+              shell: bash
+              env:
+                  APP_ID: ${{ matrix.app }}
+                  CHANGED: ${{ steps.update.outputs.changed }}
+                  VERSION: ${{ steps.update.outputs.version }}
+                  VERSION_CODE: ${{ steps.update.outputs.version_code }}
+                  SOURCE_CODE: ${{ steps.update.outputs.source_code }}
+              run: |
+                  set -euo pipefail
+                  mkdir -p update-result/metadata
+                  jq -n \
+                    --arg app_id "$APP_ID" \
+                    --arg changed "$CHANGED" \
+                    --arg version "$VERSION" \
+                    --arg version_code "$VERSION_CODE" \
+                    --arg source_code "$SOURCE_CODE" \
+                    '{app_id:$app_id,changed:($changed == "true"),version:$version,version_code:$version_code,source_code:$source_code}' \
+                    > update-result/result.json
+                  if [ "$CHANGED" = 'true' ]; then
+                    cp "metadata/$APP_ID.yml" "update-result/metadata/$APP_ID.yml"
+                  fi
 
-      - name: Upload update result
-        uses: actions/upload-artifact@v7
-        with:
-          name: update-result-${{ matrix.app }}
-          path: fdroid/update-result
-          if-no-files-found: error
-          retention-days: 1
+            - name: Upload update result
+              uses: actions/upload-artifact@v7
+              with:
+                  name: update-result-${{ matrix.app }}
+                  path: fdroid/update-result
+                  if-no-files-found: error
+                  retention-days: 1
 
-  test-updates:
-    name: Test updates on F-Droid buildserver
-    needs: update-app
-    runs-on: ubuntu-latest
-    timeout-minutes: 180
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: main
-          persist-credentials: false
-      - uses: actions/download-artifact@v8
-        with:
-          pattern: update-result-*
-          path: fdroid/update-results
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-      - name: Install metadata parser
-        run: python -m pip install PyYAML
-      - name: Test in official F-Droid buildserver image
-        env:
-          BUILD_IMAGE: registry.gitlab.com/fdroid/fdroidserver:buildserver-trixie
-        run: |
-          set -euo pipefail
-          mkdir -p fdroid-results
-          docker pull "$BUILD_IMAGE"
-          docker image inspect "$BUILD_IMAGE" --format '{{json .RepoDigests}}' > fdroid-results/image-digest.json
-          python3 ./test-metadata-updates.py
-      - name: Upload build-tested updates
-        uses: actions/upload-artifact@v7
-        with:
-          name: tested-updates
-          path: fdroid/tested-updates
-          if-no-files-found: error
-          retention-days: 1
-      - name: Upload build diagnostics
-        if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: fdroid-build-results
-          path: fdroid/fdroid-results
-          if-no-files-found: ignore
-          retention-days: 7
+    test-updates:
+        name: Test updates on F-Droid buildserver
+        needs: update-app
+        runs-on: ubuntu-latest
+        timeout-minutes: 180
+        permissions:
+            contents: read
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  ref: main
+                  persist-credentials: false
+            - uses: actions/download-artifact@v8
+              with:
+                  pattern: update-result-*
+                  path: fdroid/update-results
+            - uses: actions/setup-python@v7
+              with:
+                  python-version: '3.12'
+            - name: Install metadata parser
+              run: python -m pip install PyYAML
+            - name: Test in official F-Droid buildserver image
+              env:
+                  BUILD_IMAGE: registry.gitlab.com/fdroid/fdroidserver:buildserver-trixie
+              run: |
+                  set -euo pipefail
+                  mkdir -p fdroid-results
+                  docker pull "$BUILD_IMAGE"
+                  docker image inspect "$BUILD_IMAGE" --format '{{json .RepoDigests}}' > fdroid-results/image-digest.json
+                  python3 ./test-metadata-updates.py
+            - name: Upload build-tested updates
+              uses: actions/upload-artifact@v7
+              with:
+                  name: tested-updates
+                  path: fdroid/tested-updates
+                  if-no-files-found: error
+                  retention-days: 1
+            - name: Upload build diagnostics
+              if: ${{ !cancelled() }}
+              uses: actions/upload-artifact@v7
+              with:
+                  name: fdroid-build-results
+                  path: fdroid/fdroid-results
+                  if-no-files-found: ignore
+                  retention-days: 7
 
-  apply-updates:
-    name: Apply app updates directly to main
-    needs: test-updates
-    if: github.ref == 'refs/heads/main' && github.event_name != 'push' && needs.test-updates.result == 'success'
-    runs-on: ubuntu-latest
+    apply-updates:
+        name: Apply app updates directly to main
+        needs: test-updates
+        if: github.ref == 'refs/heads/main' && github.event_name != 'push' && needs.test-updates.result == 'success'
+        runs-on: ubuntu-latest
 
-    outputs:
-      changed: ${{ steps.apply.outputs.changed }}
+        outputs:
+            changed: ${{ steps.apply.outputs.changed }}
 
-    steps:
-      - name: Checkout main
-        uses: actions/checkout@v7
-        with:
-          ref: main
-          fetch-depth: 0
+        steps:
+            - name: Checkout main
+              uses: actions/checkout@v7
+              with:
+                  ref: main
+                  fetch-depth: 0
 
-      - name: Download update results
-        uses: actions/download-artifact@v8
-        with:
-          name: tested-updates
-          path: fdroid/update-results
+            - name: Download update results
+              uses: actions/download-artifact@v8
+              with:
+                  name: tested-updates
+                  path: fdroid/update-results
 
-      - name: Install metadata parser
-        run: python3 -m pip install PyYAML
+            - name: Install metadata parser
+              run: python3 -m pip install PyYAML
 
-      - name: Apply metadata, changelog and README updates
-        id: apply
-        shell: bash
-        env:
-          GH_TOKEN: ${{ secrets.GH_ACCESS_TOKEN }}
-        run: |
-          set -euo pipefail
-          UPDATED_COUNT=0
-          while IFS= read -r RESULT_FILE; do
-            [ "$(jq -r '.changed' "$RESULT_FILE")" = 'true' ] || continue
-            APP_ID="$(jq -r '.app_id' "$RESULT_FILE")"
-            VERSION="$(jq -r '.version' "$RESULT_FILE")"
-            VERSION_CODE="$(jq -r '.version_code' "$RESULT_FILE")"
-            SOURCE_CODE="$(jq -r '.source_code' "$RESULT_FILE" | sed 's#/$##')"
-            RESULT_DIR="$(dirname "$RESULT_FILE")"
-            if ! python3 ./check-metadata-update.py "$APP_ID" "$RESULT_DIR/metadata/$APP_ID.yml"; then
-              echo "::warning::Skipping stale or historical metadata update for $APP_ID."
-              continue
-            fi
-            cp "$RESULT_DIR/metadata/$APP_ID.yml" "metadata/$APP_ID.yml"
-            chmod +x ./changelogs.sh
-            ./changelogs.sh "$APP_ID"
-            export SOURCE_CODE VERSION VERSION_CODE APP_ID
-            python - <<'PY'
-          import os
-          from pathlib import Path
-          readme = Path("README.md")
-          source_code = os.environ["SOURCE_CODE"].rstrip("/")
-          version = os.environ["VERSION"]
-          version_code = os.environ["VERSION_CODE"]
-          app_id = os.environ["APP_ID"]
-          lines = readme.read_text(encoding="utf-8").splitlines(keepends=True)
-          for index, line in enumerate(lines):
-              if line.lstrip().startswith("|") and source_code in line:
-                  cells = line.rstrip("\r\n").split("|")
-                  if len(cells) < 6:
-                      raise SystemExit(f"Unexpected README row for {app_id}")
-                  cells[-2] = f" {version} ({version_code}) "
-                  newline = "\r\n" if line.endswith("\r\n") else "\n"
-                  lines[index] = "|".join(cells) + newline
-                  break
-          else:
-              raise SystemExit(f"Could not find README row for {app_id}: {source_code}")
-          readme.write_text("".join(lines), encoding="utf-8")
-          PY
-            UPDATED_COUNT=$((UPDATED_COUNT + 1))
-          done < <(find update-results -type f -name result.json | sort)
-          # Refresh listings and release notes for the selected builds.
-          bash ./changelogs.sh
-          python3 ./sync-fastlane.py
-          if [ "$UPDATED_COUNT" -eq 0 ] && [ -z "$(git status --porcelain -- metadata)" ]; then
-            echo 'changed=false' >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          echo 'changed=true' >> "$GITHUB_OUTPUT"
+            - name: Apply metadata, changelog and README updates
+              id: apply
+              shell: bash
+              env:
+                  GH_TOKEN: ${{ secrets.GH_ACCESS_TOKEN }}
+              run: |
+                  set -euo pipefail
+                  UPDATED_COUNT=0
+                  while IFS= read -r RESULT_FILE; do
+                    [ "$(jq -r '.changed' "$RESULT_FILE")" = 'true' ] || continue
+                    APP_ID="$(jq -r '.app_id' "$RESULT_FILE")"
+                    VERSION="$(jq -r '.version' "$RESULT_FILE")"
+                    VERSION_CODE="$(jq -r '.version_code' "$RESULT_FILE")"
+                    SOURCE_CODE="$(jq -r '.source_code' "$RESULT_FILE" | sed 's#/$##')"
+                    RESULT_DIR="$(dirname "$RESULT_FILE")"
+                    if ! python3 ./check-metadata-update.py "$APP_ID" "$RESULT_DIR/metadata/$APP_ID.yml"; then
+                      echo "::warning::Skipping stale or historical metadata update for $APP_ID."
+                      continue
+                    fi
+                    cp "$RESULT_DIR/metadata/$APP_ID.yml" "metadata/$APP_ID.yml"
+                    chmod +x ./changelogs.sh
+                    ./changelogs.sh "$APP_ID"
+                    export SOURCE_CODE VERSION VERSION_CODE APP_ID
+                    python - <<'PY'
+                  import os
+                  from pathlib import Path
+                  readme = Path("README.md")
+                  source_code = os.environ["SOURCE_CODE"].rstrip("/")
+                  version = os.environ["VERSION"]
+                  version_code = os.environ["VERSION_CODE"]
+                  app_id = os.environ["APP_ID"]
+                  lines = readme.read_text(encoding="utf-8").splitlines(keepends=True)
+                  for index, line in enumerate(lines):
+                      if line.lstrip().startswith("|") and source_code in line:
+                          cells = line.rstrip("\r\n").split("|")
+                          if len(cells) < 6:
+                              raise SystemExit(f"Unexpected README row for {app_id}")
+                          cells[-2] = f" {version} ({version_code}) "
+                          newline = "\r\n" if line.endswith("\r\n") else "\n"
+                          lines[index] = "|".join(cells) + newline
+                          break
+                  else:
+                      raise SystemExit(f"Could not find README row for {app_id}: {source_code}")
+                  readme.write_text("".join(lines), encoding="utf-8")
+                  PY
+                    UPDATED_COUNT=$((UPDATED_COUNT + 1))
+                  done < <(find update-results -type f -name result.json | sort)
+                  # Refresh listings and release notes for the selected builds.
+                  bash ./changelogs.sh
+                  python3 ./sync-fastlane.py
+                  if [ "$UPDATED_COUNT" -eq 0 ] && [ -z "$(git status --porcelain -- metadata)" ]; then
+                    echo 'changed=false' >> "$GITHUB_OUTPUT"
+                    exit 0
+                  fi
+                  echo 'changed=true' >> "$GITHUB_OUTPUT"
 
-      - name: Commit updates directly to main
-        if: steps.apply.outputs.changed == 'true'
-        shell: bash
-        run: |
-          set -euo pipefail
-          git config user.name "freetimemaker-fdroid-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add metadata README.md
-          if git diff --cached --quiet; then
-            exit 0
-          fi
-          git commit -m "Update F-Droid apps [fdroid-auto-update]"
-          bash ../packaging/push-main.sh
+            - name: Commit updates directly to main
+              if: steps.apply.outputs.changed == 'true'
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  git config user.name "freetimemaker-fdroid-bot"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git add metadata README.md
+                  if git diff --cached --quiet; then
+                    exit 0
+                  fi
+                  git commit -m "Update F-Droid apps [fdroid-auto-update]"
+                  bash ../packaging/push-main.sh
 
-  update-repository:
-    name: Update F-Droid repository on main
-    needs: apply-updates
-    if: >-
-      ${{
-        always() && github.ref == 'refs/heads/main' &&
-        (
-          (github.event_name == 'push' && !contains(github.event.head_commit.message, '[fdroid-generated]')) ||
-          (github.event_name == 'workflow_dispatch' && needs.apply-updates.result == 'success') ||
-          needs.apply-updates.outputs.changed == 'true'
-        )
-      }}
-    runs-on: ubuntu-latest
+    update-repository:
+        name: Update F-Droid repository on main
+        needs: apply-updates
+        if: >-
+            ${{
+              always() && github.ref == 'refs/heads/main' &&
+              (
+                (github.event_name == 'push' && !contains(github.event.head_commit.message, '[fdroid-generated]')) ||
+                (github.event_name == 'workflow_dispatch' && needs.apply-updates.result == 'success') ||
+                needs.apply-updates.outputs.changed == 'true'
+              )
+            }}
+        runs-on: ubuntu-latest
 
-    steps:
-      - name: Checkout main
-        uses: actions/checkout@v7
-        with:
-          ref: main
-          fetch-depth: 0
+        steps:
+            - name: Checkout main
+              uses: actions/checkout@v7
+              with:
+                  ref: main
+                  fetch-depth: 0
 
-      - name: Resolve cache paths and keys
-        id: cache
-        shell: bash
-        env:
-          EXTRA_ANDROID_SDK_PACKAGES: ${{ vars.FDROID_ANDROID_SDK_PACKAGES }}
-        run: |
-          set -euo pipefail
-          sdk_root="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
-          mkdir -p "$RUNNER_TEMP/fdroid-sdk-platforms"
-          find "$sdk_root/platforms" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' > "$RUNNER_TEMP/fdroid-sdk-preinstalled"
-          sdk_extras=$(printf '%s' "$EXTRA_ANDROID_SDK_PACKAGES" | sha256sum | cut -d ' ' -f1)
-          {
-            echo "sdk_root=$sdk_root"
-            echo "sdk_extras=$sdk_extras"
-            echo "week=$(date -u +%G-%V)"
-          } >> "$GITHUB_OUTPUT"
+            - name: Resolve cache paths and keys
+              id: cache
+              shell: bash
+              env:
+                  EXTRA_ANDROID_SDK_PACKAGES: ${{ vars.FDROID_ANDROID_SDK_PACKAGES }}
+              run: |
+                  set -euo pipefail
+                  sdk_root="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+                  mkdir -p "$RUNNER_TEMP/fdroid-sdk-platforms"
+                  find "$sdk_root/platforms" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' > "$RUNNER_TEMP/fdroid-sdk-preinstalled"
+                  sdk_extras=$(printf '%s' "$EXTRA_ANDROID_SDK_PACKAGES" | sha256sum | cut -d ' ' -f1)
+                  {
+                    echo "sdk_root=$sdk_root"
+                    echo "sdk_extras=$sdk_extras"
+                    echo "week=$(date -u +%G-%V)"
+                  } >> "$GITHUB_OUTPUT"
 
-      - name: Cache Temurin JDK installations
-        uses: actions/cache@v6
-        with:
-          path: ${{ runner.tool_cache }}/Java_Temurin-Hotspot_jdk
-          key: fdroid-jdk-v3-${{ runner.os }}-${{ runner.arch }}-${{ steps.cache.outputs.week }}-temurin-11-16-to-25
+            - name: Cache Temurin JDK installations
+              uses: actions/cache@v6
+              with:
+                  path: ${{ runner.tool_cache }}/Java_Temurin-Hotspot_jdk
+                  key: fdroid-jdk-v3-${{ runner.os }}-${{ runner.arch }}-${{ steps.cache.outputs.week }}-temurin-11-16-to-25
 
-      - name: Restore Android SDK cache
-        id: sdk-cache
-        uses: actions/cache/restore@v6
-        with:
-          path: ${{ runner.temp }}/fdroid-sdk-platforms
-          key: fdroid-sdk-v5-api24-to-37_2-${{ runner.os }}-${{ runner.arch }}-${{ steps.cache.outputs.sdk_extras }}-${{ steps.cache.outputs.week }}
-          restore-keys: |
-            fdroid-sdk-v5-api24-to-37_2-${{ runner.os }}-${{ runner.arch }}-${{ steps.cache.outputs.sdk_extras }}-
+            - name: Restore Android SDK cache
+              id: sdk-cache
+              uses: actions/cache/restore@v6
+              with:
+                  path: ${{ runner.temp }}/fdroid-sdk-platforms
+                  key: fdroid-sdk-v5-api24-to-37_2-${{ runner.os }}-${{ runner.arch }}-${{ steps.cache.outputs.sdk_extras }}-${{ steps.cache.outputs.week }}
+                  restore-keys: |
+                      fdroid-sdk-v5-api24-to-37_2-${{ runner.os }}-${{ runner.arch }}-${{ steps.cache.outputs.sdk_extras }}-
 
-      - name: Apply cached Android platforms
-        shell: bash
-        env:
-          SDK_ROOT: ${{ steps.cache.outputs.sdk_root }}
-        run: |
-          set -euo pipefail
-          shopt -s nullglob
-          for platform in "$RUNNER_TEMP/fdroid-sdk-platforms"/android-*; do
-            [[ -d "$platform" ]] || continue
-            [[ -e "$SDK_ROOT/platforms/${platform##*/}" ]] || cp -a "$platform" "$SDK_ROOT/platforms/"
-          done
+            - name: Apply cached Android platforms
+              shell: bash
+              env:
+                  SDK_ROOT: ${{ steps.cache.outputs.sdk_root }}
+              run: |
+                  set -euo pipefail
+                  shopt -s nullglob
+                  for platform in "$RUNNER_TEMP/fdroid-sdk-platforms"/android-*; do
+                    [[ -d "$platform" ]] || continue
+                    [[ -e "$SDK_ROOT/platforms/${platform##*/}" ]] || cp -a "$platform" "$SDK_ROOT/platforms/"
+                  done
 
-      - name: Cache Gradle downloads
-        uses: actions/cache@v6
-        with:
-          path: |
-            ~/.gradle/wrapper/dists
-            ~/.gradle/caches/modules-2/files-2.1
-            ~/.gradle/caches/modules-2/metadata-*
-          key: fdroid-gradle-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('fdroid/metadata/*.yml', 'fdroid/srclibs/*.yml') }}-${{ steps.cache.outputs.week }}
-          restore-keys: |
-            fdroid-gradle-v1-${{ runner.os }}-${{ runner.arch }}-
+            - name: Cache Gradle downloads
+              uses: actions/cache@v6
+              with:
+                  path: |
+                      ~/.gradle/wrapper/dists
+                      ~/.gradle/caches/modules-2/files-2.1
+                      ~/.gradle/caches/modules-2/metadata-*
+                  key: fdroid-gradle-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('fdroid/metadata/*.yml', 'fdroid/srclibs/*.yml') }}-${{ steps.cache.outputs.week }}
+                  restore-keys: |
+                      fdroid-gradle-v1-${{ runner.os }}-${{ runner.arch }}-
 
-      - name: Set up Temurin JDKs
-        uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: |
-            11
-            16
-            17
-            18
-            19
-            20
-            21
-            22
-            23
-            24
-            25
+            - name: Set up Temurin JDKs
+              uses: actions/setup-java@v6
+              with:
+                  distribution: temurin
+                  java-version: |
+                      11
+                      16
+                      17
+                      18
+                      19
+                      20
+                      21
+                      22
+                      23
+                      24
+                      25
 
-      - name: Register Java toolchains
-        shell: bash
-        run: |
-          set -euo pipefail
-          paths=()
-          for version in 11 {16..25}; do
-            name="JAVA_HOME_${version}_X64"
-            home="${!name}"
-            test -x "$home/bin/javac"
-            paths+=("$home")
-          done
-          gradle_home="${GRADLE_USER_HOME:-$HOME/.gradle}"
-          mkdir -p "$gradle_home"
-          printf '\norg.gradle.java.installations.paths=%s\n' "$(IFS=,; echo "${paths[*]}")" >> "$gradle_home/gradle.properties"
+            - name: Register Java toolchains
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  paths=()
+                  for version in 11 {16..25}; do
+                    name="JAVA_HOME_${version}_X64"
+                    home="${!name}"
+                    test -x "$home/bin/javac"
+                    paths+=("$home")
+                  done
+                  gradle_home="${GRADLE_USER_HOME:-$HOME/.gradle}"
+                  mkdir -p "$gradle_home"
+                  printf '\norg.gradle.java.installations.paths=%s\n' "$(IFS=,; echo "${paths[*]}")" >> "$gradle_home/gradle.properties"
 
-      - name: Set up Python
-        uses: actions/setup-python@v7
-        with:
-          # Newer zipfile clears the UTF-8 flag on ASCII names when copying APK v1 metadata.
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: .github/workflows/fdroid-update.yml
+            - name: Set up Python
+              uses: actions/setup-python@v7
+              with:
+                  # Newer zipfile clears the UTF-8 flag on ASCII names when copying APK v1 metadata.
+                  python-version: '3.12'
+                  cache: pip
+                  cache-dependency-path: .github/workflows/fdroid-update.yml
 
-      - name: Install F-Droid server tools
-        shell: bash
-        run: |
-          set -euo pipefail
-          python -m pip install --upgrade pip
-          # 2.4.5 assigns None to SOURCE_DATE_EPOCH before a fresh source checkout.
-          python -m pip install "fdroidserver @ git+https://github.com/f-droid/fdroidserver.git@fc2c86473e66a44fc641f403c338a8b2cccfad88"
+            - name: Install F-Droid server tools
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  python -m pip install --upgrade pip
+                  # 2.4.5 assigns None to SOURCE_DATE_EPOCH before a fresh source checkout.
+                  python -m pip install "fdroidserver @ git+https://github.com/f-droid/fdroidserver.git@fc2c86473e66a44fc641f403c338a8b2cccfad88"
 
-      - name: Report APK differences before F-Droid removes failed builds
-        shell: bash
-        run: |
-          python - <<'PY'
-          from importlib.util import find_spec
-          from pathlib import Path
-          from textwrap import indent
+            - name: Report APK differences before F-Droid removes failed builds
+              shell: bash
+              run: |
+                  python - <<'PY'
+                  from importlib.util import find_spec
+                  from pathlib import Path
+                  from textwrap import indent
 
-          build = Path(find_spec('fdroidserver').origin).with_name('build.py')
-          source = build.read_text(encoding='utf-8')
-          marker = '                            if compare_result:\n                                if options.test:'
-          if source.count(marker) != 1:
-              raise SystemExit('Unexpected fdroidserver APK verification path; review the pinned revision.')
-          report = '''import hashlib
-          import struct
-          from zipfile import BadZipFile, ZipFile
-          try:
-              def apk_entries(path):
-                  entries = {}
-                  with ZipFile(path) as apk, open(path, 'rb') as raw:
-                      for entry in apk.infolist():
-                          raw.seek(entry.header_offset)
-                          header = raw.read(30)
-                          name_size, extra_size = struct.unpack_from('<HH', header, 26)
-                          header += raw.read(name_size + extra_size)
-                          digest = hashlib.sha256(raw.read(entry.compress_size)).hexdigest()
-                          entries[entry.filename] = (
-                              digest, entry.header_offset, hashlib.sha256(header).hexdigest(),
-                              entry.flag_bits, entry.date_time, entry.extra.hex(),
-                          )
-                  return entries
+                  build = Path(find_spec('fdroidserver').origin).with_name('build.py')
+                  source = build.read_text(encoding='utf-8')
+                  marker = '                            if compare_result:\n                                if options.test:'
+                  if source.count(marker) != 1:
+                      raise SystemExit('Unexpected fdroidserver APK verification path; review the pinned revision.')
+                  report = '''import hashlib
+                  import struct
+                  from zipfile import BadZipFile, ZipFile
+                  try:
+                      def apk_entries(path):
+                          entries = {}
+                          with ZipFile(path) as apk, open(path, 'rb') as raw:
+                              for entry in apk.infolist():
+                                  raw.seek(entry.header_offset)
+                                  header = raw.read(30)
+                                  name_size, extra_size = struct.unpack_from('<HH', header, 26)
+                                  header += raw.read(name_size + extra_size)
+                                  digest = hashlib.sha256(raw.read(entry.compress_size)).hexdigest()
+                                  entries[entry.filename] = (
+                                      digest, entry.header_offset, hashlib.sha256(header).hexdigest(),
+                                      entry.flag_bits, entry.date_time, entry.extra.hex(),
+                                  )
+                          return entries
 
-              copied = os.path.join(tmpdir, 'sigcp_' + os.path.basename(unsigned_apk))
-              candidate = copied if os.path.isfile(copied) else unsigned_apk
-              release = apk_entries(of)
-              rebuilt = apk_entries(candidate)
-              logging.error('APK ZIP comparison against %s; entry order matches: %s',
-                            os.path.basename(candidate), list(release) == list(rebuilt))
-              differences = [name for name in sorted(release.keys() | rebuilt.keys())
-                             if release.get(name) != rebuilt.get(name)]
-              fields = ('compressed bytes', 'offset', 'local header', 'flags', 'timestamp', 'extra fields')
-              logging.error('APK ZIP comparison: %d differing entries (only the first 50 shown)',
-                            len(differences))
-              for name in differences[:50]:
-                  before, after = release.get(name), rebuilt.get(name)
-                  change = ('missing in candidate' if after is None else 'missing in release')
-                  if before is not None and after is not None:
-                      change = ', '.join(field for field, x, y in zip(fields, before, after) if x != y)
-                  logging.error('APK entry %r: %s', name, change)
-              if not differences:
-                  logging.error('ZIP entries match; compare central directory and end-of-archive records next.')
-          except (OSError, BadZipFile, struct.error) as error:
-              logging.warning('Could not inspect APK ZIP entries: %s', error)
-          '''
-          updated = source.replace(marker, '                            if compare_result:\n'
-                                   + indent(report, ' ' * 32) + '                                if options.test:')
-          compile(updated, str(build), 'exec')
-          build.write_text(updated, encoding='utf-8')
-          PY
+                      copied = os.path.join(tmpdir, 'sigcp_' + os.path.basename(unsigned_apk))
+                      candidate = copied if os.path.isfile(copied) else unsigned_apk
+                      release = apk_entries(of)
+                      rebuilt = apk_entries(candidate)
+                      logging.error('APK ZIP comparison against %s; entry order matches: %s',
+                                    os.path.basename(candidate), list(release) == list(rebuilt))
+                      differences = [name for name in sorted(release.keys() | rebuilt.keys())
+                                     if release.get(name) != rebuilt.get(name)]
+                      fields = ('compressed bytes', 'offset', 'local header', 'flags', 'timestamp', 'extra fields')
+                      logging.error('APK ZIP comparison: %d differing entries (only the first 50 shown)',
+                                    len(differences))
+                      for name in differences[:50]:
+                          before, after = release.get(name), rebuilt.get(name)
+                          change = ('missing in candidate' if after is None else 'missing in release')
+                          if before is not None and after is not None:
+                              change = ', '.join(field for field, x, y in zip(fields, before, after) if x != y)
+                          logging.error('APK entry %r: %s', name, change)
+                      if not differences:
+                          logging.error('ZIP entries match; compare central directory and end-of-archive records next.')
+                  except (OSError, BadZipFile, struct.error) as error:
+                      logging.warning('Could not inspect APK ZIP entries: %s', error)
+                  '''
+                  updated = source.replace(marker, '                            if compare_result:\n'
+                                           + indent(report, ' ' * 32) + '                                if options.test:')
+                  compile(updated, str(build), 'exec')
+                  build.write_text(updated, encoding='utf-8')
+                  PY
 
-      - name: Install system build dependencies
-        shell: bash
-        run: |
-          set -euo pipefail
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            build-essential cmake ninja-build pkg-config git curl ca-certificates zip unzip
+            - name: Install system build dependencies
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  sudo apt-get update
+                  sudo apt-get install -y --no-install-recommends \
+                    build-essential cmake ninja-build pkg-config git curl ca-certificates zip unzip
 
-      - name: Configure real Android SDK and accept licenses
-        shell: bash
-        env:
-          EXTRA_ANDROID_SDK_PACKAGES: ${{ vars.FDROID_ANDROID_SDK_PACKAGES }}
-        run: |
-          set -euo pipefail
-          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
-          SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
-          if [ ! -x "$SDKMANAGER" ]; then
-            SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -path '*/bin/sdkmanager' 2>/dev/null | sort -V | tail -n1)"
-          fi
-          if [ -z "$SDKMANAGER" ] || [ ! -x "$SDKMANAGER" ]; then
-            echo "::error::Real Android sdkmanager was not found below $SDK_ROOT/cmdline-tools."
-            exit 1
-          fi
-          echo "Android SDK root: $SDK_ROOT"
-          echo "Android sdkmanager: $SDKMANAGER"
-          "$SDKMANAGER" --version
-          set +o pipefail
-          yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses --channel=3
-          LICENSE_STATUS="${PIPESTATUS[1]}"
-          set -o pipefail
-          if [ "$LICENSE_STATUS" -ne 0 ]; then
-            echo "::error::Android sdkmanager --licenses failed with exit code $LICENSE_STATUS."
-            exit "$LICENSE_STATUS"
-          fi
-          catalog=$("$SDKMANAGER" --sdk_root="$SDK_ROOT" --channel=3 --include_obsolete --list)
-          platform_range='^platforms;android-((2[4-9]|3[0-6])([.][0-9]+)?|37([.][0-2])?)$'
-          mapfile -t platforms < <(awk -v range="$platform_range" -F '|' '
-            {
-              path = $1
-              gsub(/^[[:space:]]+|[[:space:]]+$/, "", path)
-              if (NF > 1 && path ~ range) print path
-            }
-          ' <<< "$catalog" | sort -u)
-          if ((${#platforms[@]} == 0)); then
-            echo "::error::No Android SDK platforms found in the sdkmanager catalog."
-            exit 1
-          fi
-          printf 'Preparing %s Android SDK platforms.\n' "${#platforms[@]}"
-          packages=("platform-tools" "build-tools;34.0.0" "build-tools;35.0.0" "platforms;android-37.0" "ndk;28.0.13004108" "${platforms[@]}")
-          while IFS= read -r package; do
-            package="${package%$'\r'}"
-            [[ -z "$package" ]] && continue
-            [[ "$package" =~ ^[[:alnum:]][[:alnum:]_.\;-]*$ ]] || { echo "::error::Invalid Android SDK package name"; exit 1; }
-            if [[ "$package" == platforms\;* && ! "$package" =~ $platform_range ]]; then
-              continue
-            fi
-            packages+=("$package")
-          done <<< "$EXTRA_ANDROID_SDK_PACKAGES"
-          mapfile -t packages < <(printf '%s\n' "${packages[@]}" | sort -u)
-          "$SDKMANAGER" --sdk_root="$SDK_ROOT" --channel=3 --include_obsolete --install "${packages[@]}"
-          APKSIGNER="$SDK_ROOT/build-tools/34.0.0/apksigner"
-          if [ ! -x "$APKSIGNER" ]; then
-            echo "::error::apksigner was not installed at $APKSIGNER"
-            exit 1
-          fi
-          sudo ln -sf "$APKSIGNER" /usr/bin/apksigner
-          sed -i "s#^sdk_path:.*#sdk_path: $SDK_ROOT#" config.yml
-          sed -i "s#^[[:space:]]*r28c:.*#  r28c: $SDK_ROOT/ndk/28.0.13004108#" config.yml
-          sed -i 's#^apksigner:.*#apksigner: /usr/bin/apksigner#' config.yml
-          echo "Runtime F-Droid Android configuration:"
-          grep -E '^(sdk_path|apksigner):|^[[:space:]]+r28c:' config.yml
-          apksigner version
+            - name: Configure real Android SDK and accept licenses
+              shell: bash
+              env:
+                  EXTRA_ANDROID_SDK_PACKAGES: ${{ vars.FDROID_ANDROID_SDK_PACKAGES }}
+              run: |
+                  set -euo pipefail
+                  SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+                  SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+                  if [ ! -x "$SDKMANAGER" ]; then
+                    SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -path '*/bin/sdkmanager' 2>/dev/null | sort -V | tail -n1)"
+                  fi
+                  if [ -z "$SDKMANAGER" ] || [ ! -x "$SDKMANAGER" ]; then
+                    echo "::error::Real Android sdkmanager was not found below $SDK_ROOT/cmdline-tools."
+                    exit 1
+                  fi
+                  echo "Android SDK root: $SDK_ROOT"
+                  echo "Android sdkmanager: $SDKMANAGER"
+                  "$SDKMANAGER" --version
+                  set +o pipefail
+                  yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses --channel=3
+                  LICENSE_STATUS="${PIPESTATUS[1]}"
+                  set -o pipefail
+                  if [ "$LICENSE_STATUS" -ne 0 ]; then
+                    echo "::error::Android sdkmanager --licenses failed with exit code $LICENSE_STATUS."
+                    exit "$LICENSE_STATUS"
+                  fi
+                  catalog=$("$SDKMANAGER" --sdk_root="$SDK_ROOT" --channel=3 --include_obsolete --list)
+                  platform_range='^platforms;android-((2[4-9]|3[0-6])([.][0-9]+)?|37([.][0-2])?)$'
+                  mapfile -t platforms < <(awk -v range="$platform_range" -F '|' '
+                    {
+                      path = $1
+                      gsub(/^[[:space:]]+|[[:space:]]+$/, "", path)
+                      if (NF > 1 && path ~ range) print path
+                    }
+                  ' <<< "$catalog" | sort -u)
+                  if ((${#platforms[@]} == 0)); then
+                    echo "::error::No Android SDK platforms found in the sdkmanager catalog."
+                    exit 1
+                  fi
+                  printf 'Preparing %s Android SDK platforms.\n' "${#platforms[@]}"
+                  packages=("platform-tools" "build-tools;34.0.0" "build-tools;35.0.0" "platforms;android-37.0" "ndk;28.0.13004108" "${platforms[@]}")
+                  while IFS= read -r package; do
+                    package="${package%$'\r'}"
+                    [[ -z "$package" ]] && continue
+                    [[ "$package" =~ ^[[:alnum:]][[:alnum:]_.\;-]*$ ]] || { echo "::error::Invalid Android SDK package name"; exit 1; }
+                    if [[ "$package" == platforms\;* && ! "$package" =~ $platform_range ]]; then
+                      continue
+                    fi
+                    packages+=("$package")
+                  done <<< "$EXTRA_ANDROID_SDK_PACKAGES"
+                  mapfile -t packages < <(printf '%s\n' "${packages[@]}" | sort -u)
+                  "$SDKMANAGER" --sdk_root="$SDK_ROOT" --channel=3 --include_obsolete --install "${packages[@]}"
+                  APKSIGNER="$SDK_ROOT/build-tools/34.0.0/apksigner"
+                  if [ ! -x "$APKSIGNER" ]; then
+                    echo "::error::apksigner was not installed at $APKSIGNER"
+                    exit 1
+                  fi
+                  sudo ln -sf "$APKSIGNER" /usr/bin/apksigner
+                  sed -i "s#^sdk_path:.*#sdk_path: $SDK_ROOT#" config.yml
+                  sed -i "s#^[[:space:]]*r28c:.*#  r28c: $SDK_ROOT/ndk/28.0.13004108#" config.yml
+                  sed -i 's#^apksigner:.*#apksigner: /usr/bin/apksigner#' config.yml
+                  echo "Runtime F-Droid Android configuration:"
+                  grep -E '^(sdk_path|apksigner):|^[[:space:]]+r28c:' config.yml
+                  apksigner version
 
-      - name: Check Android SDK cache size
-        id: sdk-cache-size
-        if: steps.sdk-cache.outputs.cache-hit != 'true'
-        shell: bash
-        env:
-          SDK_ROOT: ${{ steps.cache.outputs.sdk_root }}
-        run: |
-          set -euo pipefail
-          shopt -s nullglob
-          cache="$RUNNER_TEMP/fdroid-sdk-platforms"
-          candidates=()
-          for platform in "$SDK_ROOT/platforms"/android-*; do
-            [[ -d "$platform" ]] || continue
-            grep -Fxq -- "${platform##*/}" "$RUNNER_TEMP/fdroid-sdk-preinstalled" && continue
-            candidates+=("$platform")
-          done
-          ((${#candidates[@]} > 0)) || exit 0
-          bytes=$(du -sb --total "${candidates[@]}" | tail -n 1 | cut -f1)
-          echo "Android SDK cache input: $bytes bytes"
-          if ((bytes > 1073741824)); then
-            echo 'Skipping Android SDK cache save: input exceeds 1 GiB.'
-            exit 0
-          fi
-          rm -rf -- "$cache"
-          mkdir -p "$cache"
-          cp -a --reflink=auto "${candidates[@]}" "$cache/"
-          echo 'save=true' >> "$GITHUB_OUTPUT"
+            - name: Check Android SDK cache size
+              id: sdk-cache-size
+              if: steps.sdk-cache.outputs.cache-hit != 'true'
+              shell: bash
+              env:
+                  SDK_ROOT: ${{ steps.cache.outputs.sdk_root }}
+              run: |
+                  set -euo pipefail
+                  shopt -s nullglob
+                  cache="$RUNNER_TEMP/fdroid-sdk-platforms"
+                  candidates=()
+                  for platform in "$SDK_ROOT/platforms"/android-*; do
+                    [[ -d "$platform" ]] || continue
+                    grep -Fxq -- "${platform##*/}" "$RUNNER_TEMP/fdroid-sdk-preinstalled" && continue
+                    candidates+=("$platform")
+                  done
+                  ((${#candidates[@]} > 0)) || exit 0
+                  bytes=$(du -sb --total "${candidates[@]}" | tail -n 1 | cut -f1)
+                  echo "Android SDK cache input: $bytes bytes"
+                  if ((bytes > 1073741824)); then
+                    echo 'Skipping Android SDK cache save: input exceeds 1 GiB.'
+                    exit 0
+                  fi
+                  rm -rf -- "$cache"
+                  mkdir -p "$cache"
+                  cp -a --reflink=auto "${candidates[@]}" "$cache/"
+                  echo 'save=true' >> "$GITHUB_OUTPUT"
 
-      - name: Save Android SDK cache
-        if: steps.sdk-cache-size.outputs.save == 'true'
-        uses: actions/cache/save@v6
-        timeout-minutes: 2
-        continue-on-error: true
-        with:
-          path: ${{ runner.temp }}/fdroid-sdk-platforms
-          key: ${{ steps.sdk-cache.outputs.cache-primary-key }}
+            - name: Save Android SDK cache
+              if: steps.sdk-cache-size.outputs.save == 'true'
+              uses: actions/cache/save@v6
+              timeout-minutes: 2
+              continue-on-error: true
+              with:
+                  path: ${{ runner.temp }}/fdroid-sdk-platforms
+                  key: ${{ steps.sdk-cache.outputs.cache-primary-key }}
 
-      - name: Set up gradlew-fdroid
-        shell: bash
-        run: |
-          set -euo pipefail
-          sudo rm -rf /opt/gradlew-fdroid
-          sudo git clone --depth 1 https://gitlab.com/fdroid/gradlew-fdroid.git /opt/gradlew-fdroid
-          sudo chmod +x /opt/gradlew-fdroid/gradlew-fdroid
-          sed -i 's#^gradle:.*#gradle: /opt/gradlew-fdroid/gradlew-fdroid#' config.yml
-          test -x /opt/gradlew-fdroid/gradlew-fdroid
+            - name: Set up gradlew-fdroid
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  sudo rm -rf /opt/gradlew-fdroid
+                  sudo git clone --depth 1 https://gitlab.com/fdroid/gradlew-fdroid.git /opt/gradlew-fdroid
+                  sudo chmod +x /opt/gradlew-fdroid/gradlew-fdroid
+                  sed -i 's#^gradle:.*#gradle: /opt/gradlew-fdroid/gradlew-fdroid#' config.yml
+                  test -x /opt/gradlew-fdroid/gradlew-fdroid
 
-      - name: Get KeyStore
-        uses: actions/checkout@v7
-        with:
-          repository: ${{ secrets.KEYSTORE_REPOSITORY }}
-          token: ${{ secrets.KEYSTORE_ACCESS_TOKEN }}
-          path: fdroid/temp_secrets
-          persist-credentials: false
+            - name: Get KeyStore
+              uses: actions/checkout@v7
+              with:
+                  repository: ${{ secrets.KEYSTORE_REPOSITORY }}
+                  token: ${{ secrets.KEYSTORE_ACCESS_TOKEN }}
+                  path: fdroid/temp_secrets
+                  persist-credentials: false
 
-      - name: Copy signing keys
-        shell: bash
-        run: |
-          set -euo pipefail
-          cp temp_secrets/keystore.p12 ./keystore.p12
-          cp temp_secrets/Luma-Store.jks ./Luma-Store.jks
-          cp temp_secrets/SuperSMP-Companion-KeyStore.jks ./SuperSMP-Companion-KeyStore.jks
-          cp temp_secrets/GeoWeather-KeyStore.jks ./GeoWeather-KeyStore.jks
-          rm -rf temp_secrets
-          chmod 600 keystore.p12 Luma-Store.jks SuperSMP-Companion-KeyStore.jks GeoWeather-KeyStore.jks
+            - name: Copy signing keys
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  cp temp_secrets/keystore.p12 ./keystore.p12
+                  cp temp_secrets/Luma-Store.jks ./Luma-Store.jks
+                  cp temp_secrets/SuperSMP-Companion-KeyStore.jks ./SuperSMP-Companion-KeyStore.jks
+                  cp temp_secrets/GeoWeather-KeyStore.jks ./GeoWeather-KeyStore.jks
+                  rm -rf temp_secrets
+                  chmod 600 keystore.p12 Luma-Store.jks SuperSMP-Companion-KeyStore.jks GeoWeather-KeyStore.jks
 
-      - name: Update F-Droid Repo
-        shell: bash
-        env:
-          RUN_FDROID_MAIN: "true"
-          GH_TOKEN: ${{ secrets.GH_ACCESS_TOKEN }}
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-        run: |
-          set -euo pipefail
-          chmod +x ./fdroid-bot.sh
-          bash ./fdroid-bot.sh
+            - name: Update F-Droid Repo
+              shell: bash
+              env:
+                  RUN_FDROID_MAIN: 'true'
+                  GH_TOKEN: ${{ secrets.GH_ACCESS_TOKEN }}
+                  KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+              run: |
+                  set -euo pipefail
+                  chmod +x ./fdroid-bot.sh
+                  bash ./fdroid-bot.sh
 
-      - name: Restore temporary config and remove secrets
-        if: always()
-        shell: bash
-        run: |
-          git checkout -- config.yml || true
-          rm -f keystore.p12 Luma-Store.jks SuperSMP-Companion-KeyStore.jks GeoWeather-KeyStore.jks
-          rm -rf temp_secrets
-          sudo rm -rf /opt/gradlew-fdroid
+            - name: Restore temporary config and remove secrets
+              if: always()
+              shell: bash
+              run: |
+                  git checkout -- config.yml || true
+                  rm -f keystore.p12 Luma-Store.jks SuperSMP-Companion-KeyStore.jks GeoWeather-KeyStore.jks
+                  rm -rf temp_secrets
+                  sudo rm -rf /opt/gradlew-fdroid
 
-      - name: Commit generated repository files
-        shell: bash
-        run: |
-          set -euo pipefail
-          git config user.name "freetimemaker-fdroid-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- repo metadata
-          if git diff --cached --quiet; then
-            echo "No generated repository changes to commit."
-            exit 0
-          fi
-          git commit -m "Update F-Droid repository [fdroid-generated]"
-          bash ../packaging/push-main.sh
+            - name: Commit generated repository files
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  git config user.name "freetimemaker-fdroid-bot"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git add -A -- repo metadata
+                  if git diff --cached --quiet; then
+                    echo "No generated repository changes to commit."
+                    exit 0
+                  fi
+                  git commit -m "Update F-Droid repository [fdroid-generated]"
+                  bash ../packaging/push-main.sh
