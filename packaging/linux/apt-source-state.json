@@ -1,13 +1,13 @@
 {
-    "fingerprint": "E0C7B84FAF8A9BD74ED0D40592F06B1023F0829A",
-    "assets": [
-        {
-            "url": "https://github.com/FreetimeMaker/License-Generator/releases/download/v1.3.0/license-gen_1.3.0_all.deb",
-            "sha256": "a023d9d2d1ce5ab200c461ee029a2669b4f873ad7bc669f5697e512152d0c987"
-        },
-        {
-            "url": "https://github.com/FreetimeMaker/XMRiGUI-Linux/releases/download/v2.2.0/xmrigui_2.2.0_amd64.deb",
-            "sha256": "c14c7b1d7d046120ffea268c7bd2638bb3259082feace9efbd074ac9f14bd954"
-        }
-    ]
+  "fingerprint": "E0C7B84FAF8A9BD74ED0D40592F06B1023F0829A",
+  "assets": [
+    {
+      "url": "https://github.com/FreetimeMaker/License-Generator/releases/download/v1.3.0/license-gen_1.3.0_all.deb",
+      "sha256": "a023d9d2d1ce5ab200c461ee029a2669b4f873ad7bc669f5697e512152d0c987"
+    },
+    {
+      "url": "https://github.com/FreetimeMaker/XMRiGUI-Linux/releases/download/v2.2.0/xmrigui_2.2.0_amd64.deb",
+      "sha256": "c14c7b1d7d046120ffea268c7bd2638bb3259082feace9efbd074ac9f14bd954"
+    }
+  ]
 }
