@@ -27,6 +27,7 @@ STATE = HERE / "freetime-core.tag"
 OUTPUT = HERE.parents[1] / "maven"
 VERSION = r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)"
 MODULES = ("Core", "Design", "Browser", "Donations", "FreetimeWarn", "Notifications")
+MODULES_SINCE_4_1_0 = ("Store", "Updater", "Games")
 
 
 def version_key(version):
@@ -122,9 +123,12 @@ def import_release(staged, output, version):
             raise ValueError(f"unexpected staged file: {relative}")
         artifacts.setdefault(parts[2], set()).add(relative.as_posix())
 
-    roots = set(MODULES)
+    modules = MODULES
+    if version_key(version) >= (4, 1, 0):
+        modules += MODULES_SINCE_4_1_0
+    roots = set(modules)
     targets = {
-        module + suffix for module in MODULES for suffix in ("-android", "-desktop")
+        module + suffix for module in modules for suffix in ("-android", "-desktop")
     }
     # Unified releases attach target binaries to the root Maven coordinate.
     split = bool(targets & artifacts.keys())

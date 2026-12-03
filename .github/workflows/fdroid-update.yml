@@ -333,6 +333,7 @@ jobs:
               with:
                   ref: main
                   fetch-depth: 0
+                  lfs: true
 
             - name: Resolve cache paths and keys
               id: cache

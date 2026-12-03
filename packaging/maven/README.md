@@ -25,7 +25,8 @@ platform from the tagged `gradle/libs.versions.toml` (`compileSdk = "37"` in
 Bash. Only `build/public-maven/` goes to the write-enabled job, which does not
 check out or run upstream code. It validates that the root, Android, and desktop
 publications are present, preserves existing versioned files, merges artifact
-metadata, and regenerates checksums.
+metadata, and regenerates checksums. Starting with `v4.1.0`, the importer also
+requires `Store`, `Updater`, and `Games`.
 
 The checksum-pinned HTTPS manifest below still syncs when the upstream tag is
 unchanged or its build fails. An empty manifest is a no-op for that sync. Keep
