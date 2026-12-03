@@ -1,0 +1,326 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.freetime",
+    "module": "Browser",
+    "version": "4.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.3"
+    }
+  },
+  "variants": [
+    {
+      "name": "metadataApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "dependencies": [
+        {
+          "group": "com.freetime",
+          "module": "Core",
+          "version": {
+            "requires": "4.1.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "Browser-4.1.0.jar",
+          "url": "Browser-4.1.0.jar",
+          "size": 736,
+          "sha512": "d59c652a0e2dc5553e66111aa85320f90b6b999781904afa1ecf372007da77719a133b3d58d4f40a6158d355ea09c2b003f046528a4a372db56ca7bbb11e65d7",
+          "sha256": "3c9e589dcd585ddb5ad4a65da641fbf84f2d198784b68b5f6ce2c7f89315b1da",
+          "sha1": "eea1bc588ac89365498fe23cc75cde8940666a69",
+          "md5": "0a4d9e98e8baf6be35e3e510ebf1b3ad"
+        }
+      ]
+    },
+    {
+      "name": "metadataSourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "files": [
+        {
+          "name": "Browser-4.1.0-sources.jar",
+          "url": "Browser-4.1.0-sources.jar",
+          "size": 3397,
+          "sha512": "30d06c4cb207364d0d724cd301909de2af64037f43d08a5e9d3a8cf12735cd0fea93d579ff19f38b9ecd5fbfcb6be55a94f3dc4b25fa101e2ba337196571fc00",
+          "sha256": "2441434f0c39263e85f334beb671efa464702dae8365ac21ad351305c5cf096d",
+          "sha1": "15c1fedff346a51e0c2e3ba7d34c11762e7a51fa",
+          "md5": "01d145efc919d2f70c534d12353c0f78"
+        }
+      ]
+    },
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.freetime",
+          "module": "Core",
+          "version": {
+            "requires": "4.1.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "Browser-4.1.0-android.aar",
+          "url": "Browser-4.1.0-android.aar",
+          "size": 48941,
+          "sha512": "f22ea8d15d6899c5db850dc6cb2280335e8eeb48d136175053bd979dba7b0127c331952a595b5786a33e1b095346a7a9235aad444913ad6bf05b558d59904ccc",
+          "sha256": "fdca3274958159d938ad55ad3be8a2c3c820db3cdb07337d3edcbeffbc9a1ea9",
+          "sha1": "1e94a885e64d3c825327dc33edef564d8df257d3",
+          "md5": "9c1cea59e9a642076bcfa194b2033f89"
+        }
+      ]
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.freetime",
+          "module": "Core",
+          "version": {
+            "requires": "4.1.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.runtime",
+          "module": "runtime",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.ui",
+          "module": "ui",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.foundation",
+          "module": "foundation",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "com.freetime",
+          "module": "Design",
+          "version": {
+            "requires": "4.1.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "Browser-4.1.0-android.aar",
+          "url": "Browser-4.1.0-android.aar",
+          "size": 48941,
+          "sha512": "f22ea8d15d6899c5db850dc6cb2280335e8eeb48d136175053bd979dba7b0127c331952a595b5786a33e1b095346a7a9235aad444913ad6bf05b558d59904ccc",
+          "sha256": "fdca3274958159d938ad55ad3be8a2c3c820db3cdb07337d3edcbeffbc9a1ea9",
+          "sha1": "1e94a885e64d3c825327dc33edef564d8df257d3",
+          "md5": "9c1cea59e9a642076bcfa194b2033f89"
+        }
+      ]
+    },
+    {
+      "name": "androidSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "files": [
+        {
+          "name": "Browser-4.1.0-android-sources.jar",
+          "url": "Browser-4.1.0-android-sources.jar",
+          "size": 5989,
+          "sha512": "8574286729dcd519c71986befda809f3985b54c9f2726ae4e991f6c2ce9c7c4ba84cbf03c1ccc308df86d3a1f05c667c04e7c33b3870e068ff2fdabb59468026",
+          "sha256": "3db987ace2de72411b0505c0503c7fdf4bbe343fa64ad6f6a1c3fbfd5680f7d4",
+          "sha1": "8c090243b2491d4c5da0ab9cba36b8890f8dcd34",
+          "md5": "4c583d2464470953394a25d317d54ada"
+        }
+      ]
+    },
+    {
+      "name": "desktopApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.freetime",
+          "module": "Core",
+          "version": {
+            "requires": "4.1.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "Browser-4.1.0-desktop.jar",
+          "url": "Browser-4.1.0-desktop.jar",
+          "size": 43358,
+          "sha512": "4c7524491e5f448ecc23eef2ec5056751f1f91279142c74248d4167c8aaa1c0f8ce2e025279dd8cf71f9c9501f2b31b5342f93af57dda38001f14fcb85e8ba54",
+          "sha256": "58e075d067c8951afdafb0501f5fc0818b2f09523bdeaf89e84b42a50c9d64db",
+          "sha1": "8d5f08d335084038f05ee82bc034cb15eaf2a248",
+          "md5": "a61c827c87854f88006d47ae4e355781"
+        }
+      ]
+    },
+    {
+      "name": "desktopRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.freetime",
+          "module": "Core",
+          "version": {
+            "requires": "4.1.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.runtime",
+          "module": "runtime",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.ui",
+          "module": "ui",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.foundation",
+          "module": "foundation",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "com.freetime",
+          "module": "Design",
+          "version": {
+            "requires": "4.1.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "Browser-4.1.0-desktop.jar",
+          "url": "Browser-4.1.0-desktop.jar",
+          "size": 43358,
+          "sha512": "4c7524491e5f448ecc23eef2ec5056751f1f91279142c74248d4167c8aaa1c0f8ce2e025279dd8cf71f9c9501f2b31b5342f93af57dda38001f14fcb85e8ba54",
+          "sha256": "58e075d067c8951afdafb0501f5fc0818b2f09523bdeaf89e84b42a50c9d64db",
+          "sha1": "8d5f08d335084038f05ee82bc034cb15eaf2a248",
+          "md5": "a61c827c87854f88006d47ae4e355781"
+        }
+      ]
+    },
+    {
+      "name": "desktopSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "files": [
+        {
+          "name": "Browser-4.1.0-desktop-sources.jar",
+          "url": "Browser-4.1.0-desktop-sources.jar",
+          "size": 5111,
+          "sha512": "cc186e07239cee9e621dced02434116329dffb228e307dceac770082c9e7f1368c2c77168eb794b6be358f04e97103f2a65f1bdb72901c351ab1d286254b6684",
+          "sha256": "9bc87180c57160dc1f35820d2244534aa8e5d0cfe5af4d93633146b05996e8fa",
+          "sha1": "bee7bd7e6a2be93091677d23aea285cf34422cae",
+          "md5": "6ecda532640868da432f01da903ce3b9"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.freetime",
+    "module": "FreetimeWarn",
+    "version": "4.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.3"
+    }
+  },
+  "variants": [
+    {
+      "name": "metadataApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "FreetimeWarn-4.1.0.jar",
+          "url": "FreetimeWarn-4.1.0.jar",
+          "size": 730,
+          "sha512": "08c2ed980d81eb1819e169c772604e8cb8f5e6ecc1d8085aedbddf4b88dfddb15c882d92b5f98dde6d1c9fb6880371b844f402ec36d617a24ca02f0177cebfb1",
+          "sha256": "4b8d4a2d30595a1f1d11a584a4aaef586350ae22266a35d833b7528279e93b6d",
+          "sha1": "b4e699a4924dfd4a53618b519f540383f84c1b0b",
+          "md5": "f377e84709b6a7d532ef7ca4141cd5fe"
+        }
+      ]
+    },
+    {
+      "name": "metadataSourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "files": [
+        {
+          "name": "FreetimeWarn-4.1.0-sources.jar",
+          "url": "FreetimeWarn-4.1.0-sources.jar",
+          "size": 2428,
+          "sha512": "86817d3fea706c2a0cf88e467b17533b0863b32c3dc48dc940621adf9741c4d648aa526ee9690d73373c0463b248e36def1b1de05098528506fb9565871038b2",
+          "sha256": "05a7e449430cb7313d37870b9dd00d39e518e2b956b33b2c22995f88b23bed6e",
+          "sha1": "15d0c144b0bae7a7b305ca5e30387927ca88f541",
+          "md5": "867f7d3f591cca583a92d0128c7eb206"
+        }
+      ]
+    },
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "FreetimeWarn-4.1.0-android.aar",
+          "url": "FreetimeWarn-4.1.0-android.aar",
+          "size": 23854,
+          "sha512": "83e42ac2dd690dbe7fb983615ef42c7276df8d1e44ffebd2f1765161a00e2267313c49199d2529a23666bd2e9af6a80e8589c170d271fe23960c05c9fd889c42",
+          "sha256": "a634a46d96d73f71bde2e10c1b23fcba389ee41e728eafffcce2600c5c04af6e",
+          "sha1": "b91a194fbe1fc7fbe729a0d4bef1a4d7769e6622",
+          "md5": "2a25175e362474820a40669baa65776b"
+        }
+      ]
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.runtime",
+          "module": "runtime",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.ui",
+          "module": "ui",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.foundation",
+          "module": "foundation",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "com.freetime",
+          "module": "Design",
+          "version": {
+            "requires": "4.1.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "FreetimeWarn-4.1.0-android.aar",
+          "url": "FreetimeWarn-4.1.0-android.aar",
+          "size": 23854,
+          "sha512": "83e42ac2dd690dbe7fb983615ef42c7276df8d1e44ffebd2f1765161a00e2267313c49199d2529a23666bd2e9af6a80e8589c170d271fe23960c05c9fd889c42",
+          "sha256": "a634a46d96d73f71bde2e10c1b23fcba389ee41e728eafffcce2600c5c04af6e",
+          "sha1": "b91a194fbe1fc7fbe729a0d4bef1a4d7769e6622",
+          "md5": "2a25175e362474820a40669baa65776b"
+        }
+      ]
+    },
+    {
+      "name": "androidSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "files": [
+        {
+          "name": "FreetimeWarn-4.1.0-android-sources.jar",
+          "url": "FreetimeWarn-4.1.0-android-sources.jar",
+          "size": 3689,
+          "sha512": "065a761d4a2e3b167966b8faea59d2ff065f87c40fa0309e6675812d87399a16489e8274aa2d8ee985ff5b4b6fef7daecb06ee58dd7df68db7ff0813790cef35",
+          "sha256": "eddd47cafb88cc13c0ac53146ad2b367e1d8419634af46f751b8bc6132ad7c6e",
+          "sha1": "e4caf4de1a6e84273fe632b48b31d5a8b3a01590",
+          "md5": "5d85aa260ab3c71947262d015a3e864b"
+        }
+      ]
+    },
+    {
+      "name": "desktopApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "FreetimeWarn-4.1.0-desktop.jar",
+          "url": "FreetimeWarn-4.1.0-desktop.jar",
+          "size": 24136,
+          "sha512": "1c2e5e46e0a173c4751a6db3ab12b9dd0810ca5d81cbf7791a5565408eeca1bef0877baedecb85b36130a6752b1e7e9e999685ff1e7f46408a597ccdfffa30b0",
+          "sha256": "f3badfb28f79bf4b1825b48bd72c129528db308f73501607db217db0b81f6dd8",
+          "sha1": "b2cfa767279b5f5ddd3ba90ed412855c0adefbe8",
+          "md5": "6a33ea4ff278bd10b0b1da585b736067"
+        }
+      ]
+    },
+    {
+      "name": "desktopRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.runtime",
+          "module": "runtime",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.ui",
+          "module": "ui",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.foundation",
+          "module": "foundation",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "com.freetime",
+          "module": "Design",
+          "version": {
+            "requires": "4.1.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "FreetimeWarn-4.1.0-desktop.jar",
+          "url": "FreetimeWarn-4.1.0-desktop.jar",
+          "size": 24136,
+          "sha512": "1c2e5e46e0a173c4751a6db3ab12b9dd0810ca5d81cbf7791a5565408eeca1bef0877baedecb85b36130a6752b1e7e9e999685ff1e7f46408a597ccdfffa30b0",
+          "sha256": "f3badfb28f79bf4b1825b48bd72c129528db308f73501607db217db0b81f6dd8",
+          "sha1": "b2cfa767279b5f5ddd3ba90ed412855c0adefbe8",
+          "md5": "6a33ea4ff278bd10b0b1da585b736067"
+        }
+      ]
+    },
+    {
+      "name": "desktopSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "files": [
+        {
+          "name": "FreetimeWarn-4.1.0-desktop-sources.jar",
+          "url": "FreetimeWarn-4.1.0-desktop-sources.jar",
+          "size": 3607,
+          "sha512": "a0c97b1111a5de9d1c94265518a4012140b23b172683a162ef020abd344837cdb9b76073900e955eb17644c4ae86af5b06709f22374e81cf5e9da93d2c8caabf",
+          "sha256": "1fae60225a8fb39fa0f36c2b240ca38e28bbddeb1e4a3a8255e3f5dd138ff201",
+          "sha1": "09ad466f75f474b6363c49589389b72be3e57268",
+          "md5": "d538b9874692143248586ad4fae637de"
+        }
+      ]
+    }
+  ]
+}

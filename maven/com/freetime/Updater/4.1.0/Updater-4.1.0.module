@@ -1,0 +1,249 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.freetime",
+    "module": "Updater",
+    "version": "4.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.3"
+    }
+  },
+  "variants": [
+    {
+      "name": "metadataApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "Updater-4.1.0.jar",
+          "url": "Updater-4.1.0.jar",
+          "size": 699,
+          "sha512": "d04892b4898310b4c4f3283fe2479226c302355f419cd329752dbaa6295d24cec539d3d4170956bf2c58ff26adf4b2853404425a2d1d6027e81e19bc78234559",
+          "sha256": "f7ee53978a6f4713aa4b36e615d3c795c2bcd39da0ffd20e4981e73941a46edd",
+          "sha1": "aa98b5ab89797da8bd3d669fbe957ddd3db1261e",
+          "md5": "f7790cbfdaa6008162403d65b3470f36"
+        }
+      ]
+    },
+    {
+      "name": "metadataSourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "files": [
+        {
+          "name": "Updater-4.1.0-sources.jar",
+          "url": "Updater-4.1.0-sources.jar",
+          "size": 2225,
+          "sha512": "788cd551dfcbe730bf67fc46e828947142968e9665ffec96397136b96ddc568d414758f7fdcb5983ddbfbb8633025aa3c76e525f631bfff72dfaa3c81c3a8184",
+          "sha256": "49be92e09ad4adb51a18e0001cd06b59451c3e26bb31b2c4648ae0e4da9d17f8",
+          "sha1": "a0d3175e2c6c140bfa8acb7636d69221622b6007",
+          "md5": "4f269e7efde8cad9a4c861f45b7fc446"
+        }
+      ]
+    },
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "Updater-4.1.0-android.aar",
+          "url": "Updater-4.1.0-android.aar",
+          "size": 18421,
+          "sha512": "e321b57c89397aab11f46c3369aec31d456a8ed0caaab60949dd80970d40b20c9f99f15d88846c6dc3382187374f52bb519031a2020a77c9db5dcaaae5ac8cc8",
+          "sha256": "39ebeaf0e8d77dbb1131049149da77d3145d399ada3831aab5207d543ff9a5df",
+          "sha1": "545457118e91aa00a7c8cc1cfa022403854136a8",
+          "md5": "1a2807102657c941dd3dd1585687be1e"
+        }
+      ]
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        },
+        {
+          "group": "com.freetime",
+          "module": "Store",
+          "version": {
+            "requires": "4.1.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "Updater-4.1.0-android.aar",
+          "url": "Updater-4.1.0-android.aar",
+          "size": 18421,
+          "sha512": "e321b57c89397aab11f46c3369aec31d456a8ed0caaab60949dd80970d40b20c9f99f15d88846c6dc3382187374f52bb519031a2020a77c9db5dcaaae5ac8cc8",
+          "sha256": "39ebeaf0e8d77dbb1131049149da77d3145d399ada3831aab5207d543ff9a5df",
+          "sha1": "545457118e91aa00a7c8cc1cfa022403854136a8",
+          "md5": "1a2807102657c941dd3dd1585687be1e"
+        }
+      ]
+    },
+    {
+      "name": "androidSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "files": [
+        {
+          "name": "Updater-4.1.0-android-sources.jar",
+          "url": "Updater-4.1.0-android-sources.jar",
+          "size": 3281,
+          "sha512": "e15e094b8d01d95cd3aceeddf38cb02dbef8cf5cb7097ef29b59e56e097d229e1de0e67f4a55f869e4c37b8eccb58a50278e92f024d237d1256ad21fdbd1c820",
+          "sha256": "7939e4e2af5c96a0b865a8ab8e4a82d62056a60c6249842aa4c76da9fdb1621f",
+          "sha1": "0ace7fadd5556ff84a76c997c0f731515e14ee60",
+          "md5": "b8875060802252482bf4e4f29222989e"
+        }
+      ]
+    },
+    {
+      "name": "desktopApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "Updater-4.1.0-desktop.jar",
+          "url": "Updater-4.1.0-desktop.jar",
+          "size": 18328,
+          "sha512": "db1443ee62fa1938c7a73b9ab47d7de537f27e8e3d2212a850401f382b4d6978e4e93c1aff76351bf7d04d0f587d8a423d7b6a78f25bb6e37d2774266a7f041d",
+          "sha256": "239f7a631927014ee3fe4898b08daedaed0e504e794a6782c585660d49719b71",
+          "sha1": "bff794380da8eb038ff145927539da93a0b1a8e2",
+          "md5": "9c81c0b5ea6555961d895b930f8f9fec"
+        }
+      ]
+    },
+    {
+      "name": "desktopRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        },
+        {
+          "group": "com.freetime",
+          "module": "Store",
+          "version": {
+            "requires": "4.1.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "Updater-4.1.0-desktop.jar",
+          "url": "Updater-4.1.0-desktop.jar",
+          "size": 18328,
+          "sha512": "db1443ee62fa1938c7a73b9ab47d7de537f27e8e3d2212a850401f382b4d6978e4e93c1aff76351bf7d04d0f587d8a423d7b6a78f25bb6e37d2774266a7f041d",
+          "sha256": "239f7a631927014ee3fe4898b08daedaed0e504e794a6782c585660d49719b71",
+          "sha1": "bff794380da8eb038ff145927539da93a0b1a8e2",
+          "md5": "9c81c0b5ea6555961d895b930f8f9fec"
+        }
+      ]
+    },
+    {
+      "name": "desktopSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "files": [
+        {
+          "name": "Updater-4.1.0-desktop-sources.jar",
+          "url": "Updater-4.1.0-desktop-sources.jar",
+          "size": 2225,
+          "sha512": "788cd551dfcbe730bf67fc46e828947142968e9665ffec96397136b96ddc568d414758f7fdcb5983ddbfbb8633025aa3c76e525f631bfff72dfaa3c81c3a8184",
+          "sha256": "49be92e09ad4adb51a18e0001cd06b59451c3e26bb31b2c4648ae0e4da9d17f8",
+          "sha1": "a0d3175e2c6c140bfa8acb7636d69221622b6007",
+          "md5": "4f269e7efde8cad9a4c861f45b7fc446"
+        }
+      ]
+    }
+  ]
+}

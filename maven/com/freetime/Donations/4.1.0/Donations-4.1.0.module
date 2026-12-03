@@ -1,0 +1,361 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.freetime",
+    "module": "Donations",
+    "version": "4.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.3"
+    }
+  },
+  "variants": [
+    {
+      "name": "metadataApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "dependencies": [
+        {
+          "group": "com.freetime",
+          "module": "Core",
+          "version": {
+            "requires": "4.1.0"
+          }
+        },
+        {
+          "group": "com.freetime",
+          "module": "Browser",
+          "version": {
+            "requires": "4.1.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "Donations-4.1.0.jar",
+          "url": "Donations-4.1.0.jar",
+          "size": 742,
+          "sha512": "e026cfaacb2196be8504e9d82898d0fd5812b225d432532ad4a47297d6f76725a3161ab57be2cd2faa0446b2d1f59d77a34ff10fd05fcd84030e5fbb2365bc06",
+          "sha256": "6632cde0e2def197ecab45c731915b263b41c7cbdb07253e6f685fe29a35aac4",
+          "sha1": "ee93d70648de3204718a508a6d19b93a5a502889",
+          "md5": "7e1cbb6bc29e2b4fce007266b765696d"
+        }
+      ]
+    },
+    {
+      "name": "metadataSourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "files": [
+        {
+          "name": "Donations-4.1.0-sources.jar",
+          "url": "Donations-4.1.0-sources.jar",
+          "size": 2872,
+          "sha512": "ac09cbd9d84eab3f0388fca0300783692a77b745a87e929a6f95437bec0632ddf5784e2e7ecb970e42121442ac4b7f33bc2ad01646a662d32122891e655a8709",
+          "sha256": "7c50a362ac8fc3ba1f8d57e9ab71ea7dbeb5dc6d7d96e75e977558f3634c9e55",
+          "sha1": "c19625e5e60f1e5e5dbda1a713399145f5af127a",
+          "md5": "c5f4726bf645473a5a5bb16904533386"
+        }
+      ]
+    },
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.freetime",
+          "module": "Core",
+          "version": {
+            "requires": "4.1.0"
+          }
+        },
+        {
+          "group": "com.freetime",
+          "module": "Browser",
+          "version": {
+            "requires": "4.1.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "Donations-4.1.0-android.aar",
+          "url": "Donations-4.1.0-android.aar",
+          "size": 43556,
+          "sha512": "df0bdf983c85d052a6d1d73ba00d39d826950bdf301ae23ffef051248fde9ce9f6121b5029d08cd631176a27b9bab6722eb9511e0947387a41b90ddadf5e9faa",
+          "sha256": "2b7bc7dd6992ba1a20be6e1cfbc7d3e09c14c51175fe156492b4cee5768e3a0a",
+          "sha1": "aec76e473847ab55ef882055b9856299a6eb442a",
+          "md5": "9d9c05aa55b383e5db3f69959ecd9f96"
+        }
+      ]
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.freetime",
+          "module": "Core",
+          "version": {
+            "requires": "4.1.0"
+          }
+        },
+        {
+          "group": "com.freetime",
+          "module": "Browser",
+          "version": {
+            "requires": "4.1.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.runtime",
+          "module": "runtime",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.ui",
+          "module": "ui",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.foundation",
+          "module": "foundation",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "com.freetime",
+          "module": "Design",
+          "version": {
+            "requires": "4.1.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "Donations-4.1.0-android.aar",
+          "url": "Donations-4.1.0-android.aar",
+          "size": 43556,
+          "sha512": "df0bdf983c85d052a6d1d73ba00d39d826950bdf301ae23ffef051248fde9ce9f6121b5029d08cd631176a27b9bab6722eb9511e0947387a41b90ddadf5e9faa",
+          "sha256": "2b7bc7dd6992ba1a20be6e1cfbc7d3e09c14c51175fe156492b4cee5768e3a0a",
+          "sha1": "aec76e473847ab55ef882055b9856299a6eb442a",
+          "md5": "9d9c05aa55b383e5db3f69959ecd9f96"
+        }
+      ]
+    },
+    {
+      "name": "androidSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "files": [
+        {
+          "name": "Donations-4.1.0-android-sources.jar",
+          "url": "Donations-4.1.0-android-sources.jar",
+          "size": 4176,
+          "sha512": "348226549be576f70613fd9ec7f2b6cc27a9393e7838b37962ac1b146e6f7f09345fd719135c44843fc513ff2d3d4a2a26dc52ea1ffbbdaac8aec450d22fd4de",
+          "sha256": "85854c126002360a55a46f2c6e9ba8caed848b1861e8a4f6243ee992269d3c0d",
+          "sha1": "4076e01b6d909dd9059816db4e52be993e8f033d",
+          "md5": "fb6136bc453332711d448856512f26d4"
+        }
+      ]
+    },
+    {
+      "name": "desktopApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.freetime",
+          "module": "Core",
+          "version": {
+            "requires": "4.1.0"
+          }
+        },
+        {
+          "group": "com.freetime",
+          "module": "Browser",
+          "version": {
+            "requires": "4.1.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "Donations-4.1.0-desktop.jar",
+          "url": "Donations-4.1.0-desktop.jar",
+          "size": 47762,
+          "sha512": "821302c6fcfceb18c05eb4f1e3ff9aa764c22cf65d6f74d59326bcc1b98e910f3f0ad95b30398a5377af36fe0c6dff3379a27c07b5e9ea2edbb7ffad80bd10be",
+          "sha256": "4040a91dd4d3e9c23fc9cb0f78676a24e9e708522f1adfa54cff8e0536c4c114",
+          "sha1": "3ac320e4fed72d79b2c4538d606dccb4303666ae",
+          "md5": "0ecc19f72c9875fdb0938fd6e391b477"
+        }
+      ]
+    },
+    {
+      "name": "desktopRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.freetime",
+          "module": "Core",
+          "version": {
+            "requires": "4.1.0"
+          }
+        },
+        {
+          "group": "com.freetime",
+          "module": "Browser",
+          "version": {
+            "requires": "4.1.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.runtime",
+          "module": "runtime",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.ui",
+          "module": "ui",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.foundation",
+          "module": "foundation",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "com.freetime",
+          "module": "Design",
+          "version": {
+            "requires": "4.1.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "Donations-4.1.0-desktop.jar",
+          "url": "Donations-4.1.0-desktop.jar",
+          "size": 47762,
+          "sha512": "821302c6fcfceb18c05eb4f1e3ff9aa764c22cf65d6f74d59326bcc1b98e910f3f0ad95b30398a5377af36fe0c6dff3379a27c07b5e9ea2edbb7ffad80bd10be",
+          "sha256": "4040a91dd4d3e9c23fc9cb0f78676a24e9e708522f1adfa54cff8e0536c4c114",
+          "sha1": "3ac320e4fed72d79b2c4538d606dccb4303666ae",
+          "md5": "0ecc19f72c9875fdb0938fd6e391b477"
+        }
+      ]
+    },
+    {
+      "name": "desktopSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "files": [
+        {
+          "name": "Donations-4.1.0-desktop-sources.jar",
+          "url": "Donations-4.1.0-desktop-sources.jar",
+          "size": 4020,
+          "sha512": "dcc9485db70b52cf527022fc927fe997dd1168c572c57976e542b853735be6bd67264e0f3e75b0c7d25d0c35a2e385ffaa3203e5f6de3e5e3a8831d51f8e7ab2",
+          "sha256": "3cf3d1cad06d7dc586b09a027179b21c60067e6e51f44d9b4deb86951f8c1160",
+          "sha1": "7af1229dd3e2cbfae4432ece6feb2f0442928e4b",
+          "md5": "7c29ae914296c7abc8b257b75e2dd513"
+        }
+      ]
+    }
+  ]
+}

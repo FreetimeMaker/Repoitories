@@ -1,0 +1,424 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.freetime",
+    "module": "Design",
+    "version": "4.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.3"
+    }
+  },
+  "variants": [
+    {
+      "name": "metadataApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.compose.ui",
+          "module": "ui",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.foundation",
+          "module": "foundation",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.material3",
+          "module": "material3",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "io.github.kyant0",
+          "module": "backdrop",
+          "version": {
+            "requires": "2.0.2"
+          }
+        },
+        {
+          "group": "io.github.kyant0",
+          "module": "shapes",
+          "version": {
+            "requires": "1.2.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "Design-4.1.0.jar",
+          "url": "Design-4.1.0.jar",
+          "size": 769,
+          "sha512": "102df2360d947dc0dd41e4b2ca6bfe5d9830ad5d39716ed5f7013a0e8a8a9e6bee3fdd20f8da5caa8c5f3d81d97678210c401d6fe3920db2ad3938cac7417eaa",
+          "sha256": "f3d30128fe8869b3be43890bd5bb152cd3ad96eca9c9656b7e1fd24ff2616516",
+          "sha1": "6b31585c7ce86e7158ce9bfe336b5585bf140ffc",
+          "md5": "01eb3c987d9a6734308509850e364bfe"
+        }
+      ]
+    },
+    {
+      "name": "metadataSourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "files": [
+        {
+          "name": "Design-4.1.0-sources.jar",
+          "url": "Design-4.1.0-sources.jar",
+          "size": 68227,
+          "sha512": "6108cb4c9c1b189a9d468fea828dfdf49b1eaf9a86002c783c9ac44465676570e1d15ed9f20f3540c501d3dce745132be59fba14700dbe179ee6b9cb08e19361",
+          "sha256": "4c06f607ae73b4d228cc3ac7190c42f55c991dfb03c6ad13cce1ce42cd1a2829",
+          "sha1": "0627585a1f1b191056f69d566f13a3f707363668",
+          "md5": "34a4449a0b29d3947563ffcf1637e7b8"
+        }
+      ]
+    },
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.compose.ui",
+          "module": "ui",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.foundation",
+          "module": "foundation",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.material3",
+          "module": "material3",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "io.github.kyant0",
+          "module": "backdrop",
+          "version": {
+            "requires": "2.0.2"
+          }
+        },
+        {
+          "group": "io.github.kyant0",
+          "module": "shapes",
+          "version": {
+            "requires": "1.2.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "Design-4.1.0-android.aar",
+          "url": "Design-4.1.0-android.aar",
+          "size": 463788,
+          "sha512": "8fdbbd659006af98ef7c9c92f9d0df0f45a906dd3ea833c6720c72c41fbd470c3ef7beec2da4f07c0aac4a2a08198bf12e1144d2a48e534ca4778875f7050f3e",
+          "sha256": "7b48436cf641ebc886627b005a25a018bf72a28475c23b9ac468e964b29fc9c8",
+          "sha1": "cb51975a8be9d48e5b1e5e0a8a304522edacd38c",
+          "md5": "ed6a4845000974b34bf69a174ff62a22"
+        }
+      ]
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.compose.ui",
+          "module": "ui",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.foundation",
+          "module": "foundation",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.material3",
+          "module": "material3",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "io.github.kyant0",
+          "module": "backdrop",
+          "version": {
+            "requires": "2.0.2"
+          }
+        },
+        {
+          "group": "io.github.kyant0",
+          "module": "shapes",
+          "version": {
+            "requires": "1.2.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.components",
+          "module": "components-ui-tooling-preview",
+          "version": {
+            "requires": "1.13.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "Design-4.1.0-android.aar",
+          "url": "Design-4.1.0-android.aar",
+          "size": 463788,
+          "sha512": "8fdbbd659006af98ef7c9c92f9d0df0f45a906dd3ea833c6720c72c41fbd470c3ef7beec2da4f07c0aac4a2a08198bf12e1144d2a48e534ca4778875f7050f3e",
+          "sha256": "7b48436cf641ebc886627b005a25a018bf72a28475c23b9ac468e964b29fc9c8",
+          "sha1": "cb51975a8be9d48e5b1e5e0a8a304522edacd38c",
+          "md5": "ed6a4845000974b34bf69a174ff62a22"
+        }
+      ]
+    },
+    {
+      "name": "androidSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "files": [
+        {
+          "name": "Design-4.1.0-android-sources.jar",
+          "url": "Design-4.1.0-android-sources.jar",
+          "size": 69390,
+          "sha512": "c31509e2e38e0d816ff16a5448828b3170356d5cb6702fd8d9cc2d051c399e67d92c1fcdb48e50bd826c249fd14ef73a15b1dd42762855de1fbfe779acef23ce",
+          "sha256": "f0bacb5ffff481232361445dde09b35aad629bef6ee71d8ec29263227e574bdb",
+          "sha1": "a23b44810e50f15447eba70f4fc128a758a7d2a8",
+          "md5": "a4b0df85d19077140ef0e19ede9892ba"
+        }
+      ]
+    },
+    {
+      "name": "desktopApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.compose.ui",
+          "module": "ui",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.foundation",
+          "module": "foundation",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.material3",
+          "module": "material3",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "io.github.kyant0",
+          "module": "backdrop",
+          "version": {
+            "requires": "2.0.2"
+          }
+        },
+        {
+          "group": "io.github.kyant0",
+          "module": "shapes",
+          "version": {
+            "requires": "1.2.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "Design-4.1.0-desktop.jar",
+          "url": "Design-4.1.0-desktop.jar",
+          "size": 477030,
+          "sha512": "e49fe320ecad64953b229462a0c35cc5dcc67a5e6d179359ac7971e810be141ac4913577cc7fae58a2cea449660a162f2cb180f3ebbc5a81ef96deba776b3b77",
+          "sha256": "0ce1674638919fd9e99121338c2f735531e2c3c0d62d9782073d7791893d8280",
+          "sha1": "2d02fadfdda15d51383e90dee64b440c79af8d8b",
+          "md5": "18c2c9de0865fba9d93e22d109869027"
+        }
+      ]
+    },
+    {
+      "name": "desktopRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.compose.ui",
+          "module": "ui",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.foundation",
+          "module": "foundation",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.material3",
+          "module": "material3",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "io.github.kyant0",
+          "module": "backdrop",
+          "version": {
+            "requires": "2.0.2"
+          }
+        },
+        {
+          "group": "io.github.kyant0",
+          "module": "shapes",
+          "version": {
+            "requires": "1.2.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.components",
+          "module": "components-ui-tooling-preview",
+          "version": {
+            "requires": "1.13.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "Design-4.1.0-desktop.jar",
+          "url": "Design-4.1.0-desktop.jar",
+          "size": 477030,
+          "sha512": "e49fe320ecad64953b229462a0c35cc5dcc67a5e6d179359ac7971e810be141ac4913577cc7fae58a2cea449660a162f2cb180f3ebbc5a81ef96deba776b3b77",
+          "sha256": "0ce1674638919fd9e99121338c2f735531e2c3c0d62d9782073d7791893d8280",
+          "sha1": "2d02fadfdda15d51383e90dee64b440c79af8d8b",
+          "md5": "18c2c9de0865fba9d93e22d109869027"
+        }
+      ]
+    },
+    {
+      "name": "desktopSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "files": [
+        {
+          "name": "Design-4.1.0-desktop-sources.jar",
+          "url": "Design-4.1.0-desktop-sources.jar",
+          "size": 69272,
+          "sha512": "6a2048b083f152497ba07583167058e82bee0041280025b5a6e6293881e2ce5790e64bc1c07a289532c3989967abbc1db66021b0c2ed560cfaaf51102f5f4052",
+          "sha256": "b73f79e497d4b40993cac7fa729dfa473fd5f49947a3aa40fab6f64d8a09dde2",
+          "sha1": "340bc02f091b33aa079222341a33031a1ee50404",
+          "md5": "a2ffec819bea31ef57733a0bc6cb1fa5"
+        }
+      ]
+    }
+  ]
+}

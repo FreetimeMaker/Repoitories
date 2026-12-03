@@ -1,0 +1,256 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.freetime",
+    "module": "Store",
+    "version": "4.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.3"
+    }
+  },
+  "variants": [
+    {
+      "name": "metadataApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "Store-4.1.0.jar",
+          "url": "Store-4.1.0.jar",
+          "size": 730,
+          "sha512": "2bb8e9dc2737ef87b57dbfe09d3dda36b721011972b26142d300a5c01f743cb975501aca57b37587346e83264427bef17fe072dadb6e106d3a5d71d5b83b13b3",
+          "sha256": "dd7b03afd2c28f8ed16d43d87960dff22b26c4edd17315588159cce6d1b35abd",
+          "sha1": "87a06e10e95da475e0058e6b52c60546b95f5cc0",
+          "md5": "981d4bf8cf821219a77705c6ae551b21"
+        }
+      ]
+    },
+    {
+      "name": "metadataSourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "files": [
+        {
+          "name": "Store-4.1.0-sources.jar",
+          "url": "Store-4.1.0-sources.jar",
+          "size": 3547,
+          "sha512": "b82209b5b7842752d2f8ad49bcaa3c96468f7b4ba78114924930b9721a233ec28ad94277ab30632bed89d9a56888fbb5a499a4f1ffb468b1c4709bcfc648f07d",
+          "sha256": "0fdfca5f5202f94f3220f12ebd8d89829860a240132a89429e099ebfa7464aba",
+          "sha1": "bc43e1b782007116e1eecbcf12b0521a39a63dff",
+          "md5": "039cb7c9f979204b7cb8b852fbb35f68"
+        }
+      ]
+    },
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "Store-4.1.0-android.aar",
+          "url": "Store-4.1.0-android.aar",
+          "size": 18953,
+          "sha512": "4928e51030109d29bd85b3182b3168a6150ee6cb998c89fae3d7c042d07d9e8a44adcd37aaee3bb1768603c48bbf595b834d06ee866cc8bebf64933cb5b187ae",
+          "sha256": "d20e0138f4137ad3d06123c28ec4e90f2d285fbd2f2dc2d50d8b1376238651ff",
+          "sha1": "dfbce9b1f9961b30ed64020f6159832acd2661e0",
+          "md5": "3b454311a5f8fedda3acf1e035e1d6c7"
+        }
+      ]
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "Store-4.1.0-android.aar",
+          "url": "Store-4.1.0-android.aar",
+          "size": 18953,
+          "sha512": "4928e51030109d29bd85b3182b3168a6150ee6cb998c89fae3d7c042d07d9e8a44adcd37aaee3bb1768603c48bbf595b834d06ee866cc8bebf64933cb5b187ae",
+          "sha256": "d20e0138f4137ad3d06123c28ec4e90f2d285fbd2f2dc2d50d8b1376238651ff",
+          "sha1": "dfbce9b1f9961b30ed64020f6159832acd2661e0",
+          "md5": "3b454311a5f8fedda3acf1e035e1d6c7"
+        }
+      ]
+    },
+    {
+      "name": "androidSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "files": [
+        {
+          "name": "Store-4.1.0-android-sources.jar",
+          "url": "Store-4.1.0-android-sources.jar",
+          "size": 3547,
+          "sha512": "008d42400d27375678bda3086d5abae11cb98f7ed6124c29f1b51670945cf41431d691934bb55f8d862f25bd4a4d12bfd9d8f52cf008bfd8eb5552a43ea0256f",
+          "sha256": "9edde65316427a2a76ef966c4b9cded9da1dca4fcc20339cf1301aac00487089",
+          "sha1": "c6c35aa4c25e1c256f723f57c223e44d26821563",
+          "md5": "9f59c2e30fc192f89888e0e1a9f6e7d5"
+        }
+      ]
+    },
+    {
+      "name": "desktopApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "Store-4.1.0-desktop.jar",
+          "url": "Store-4.1.0-desktop.jar",
+          "size": 19694,
+          "sha512": "1d02ee420a57d236921ec3e10461d54766fe41f94203a1e5ff7bf77f97a8a568ac5c4f364710af9954526a851499fb37982e4b4b22449a477b7b7bcc6054b3a0",
+          "sha256": "c25b9f40fc9c17ba9d6a848624036edf82d232eb6f39b57e0b03bd86d0e7fccf",
+          "sha1": "168aab89a044b1221720a55f6ec61cc4b67b7cd5",
+          "md5": "f654408eadbc16075ed669c3d128296b"
+        }
+      ]
+    },
+    {
+      "name": "desktopRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        },
+        {
+          "group": "org.json",
+          "module": "json",
+          "version": {
+            "requires": "20240303"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "Store-4.1.0-desktop.jar",
+          "url": "Store-4.1.0-desktop.jar",
+          "size": 19694,
+          "sha512": "1d02ee420a57d236921ec3e10461d54766fe41f94203a1e5ff7bf77f97a8a568ac5c4f364710af9954526a851499fb37982e4b4b22449a477b7b7bcc6054b3a0",
+          "sha256": "c25b9f40fc9c17ba9d6a848624036edf82d232eb6f39b57e0b03bd86d0e7fccf",
+          "sha1": "168aab89a044b1221720a55f6ec61cc4b67b7cd5",
+          "md5": "f654408eadbc16075ed669c3d128296b"
+        }
+      ]
+    },
+    {
+      "name": "desktopSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "files": [
+        {
+          "name": "Store-4.1.0-desktop-sources.jar",
+          "url": "Store-4.1.0-desktop-sources.jar",
+          "size": 3547,
+          "sha512": "008d42400d27375678bda3086d5abae11cb98f7ed6124c29f1b51670945cf41431d691934bb55f8d862f25bd4a4d12bfd9d8f52cf008bfd8eb5552a43ea0256f",
+          "sha256": "9edde65316427a2a76ef966c4b9cded9da1dca4fcc20339cf1301aac00487089",
+          "sha1": "c6c35aa4c25e1c256f723f57c223e44d26821563",
+          "md5": "9f59c2e30fc192f89888e0e1a9f6e7d5"
+        }
+      ]
+    }
+  ]
+}
